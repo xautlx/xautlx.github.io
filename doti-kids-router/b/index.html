@@ -36,5 +36,18 @@ a{color:var(--brand)}
   if (m) el.innerHTML = '路由器编号 <span class="code">' + m[1].toUpperCase() + '</span><br><span style="color:var(--muted);font-size:14px">家长 WiFi：DOTI-' + m[1].toUpperCase() + '-ADMIN</span>';
 })();
 </script>
+<!-- 百度统计（DSN 260 C1）：只记一次虚拟页 /v/b-page（有没有人不用微信扫了绑定码），不带地址里的路由器编号 -->
+<script>
+var _hmt = _hmt || [];
+_hmt.push(['_setAutoPageview', false]);
+_hmt.push(['_trackPageview', '/v/b-page']);
+(function() {
+  if (/(^|\.)edgeone\./.test(location.hostname)) return;
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?9b9986dd185909e8abb0f1af3418cd19";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </body>
 </html>
