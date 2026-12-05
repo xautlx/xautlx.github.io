@@ -584,7 +584,8 @@ html[data-lang="en"] .hgrid .facts b{font-size:19px;white-space:nowrap}
 .mpop{position:absolute;right:0;top:46px;width:200px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg);text-align:center;font-size:13px;color:var(--t2);display:none;z-index:30}
 .mpop img{width:160px;height:160px;display:block;margin:0 auto 6px}
 .mpbtn.open .mpop,.mpbtn:hover .mpop{display:block}
-@media (max-width:1080px){.qrc,.ob .qrbig,.mpbtn{display:none}}
+@media (max-width:1080px){.mpbtn{display:none}}   /* 导航按钮：再窄导航就挤了 */
+@media (max-width:860px){.qrc,.ob .qrbig{display:none}}   /* 12-05 用户：手机电脑版模式、分屏约 900–980 宽也要看到码；再窄才藏 */
 /* DSN 340 费用 */
 .fz-bar{position:relative;z-index:1;grid-column:1/-1;margin-top:4px;padding:14px 16px 10px;border-radius:16px;background:rgba(255,255,255,.13)}
 .fz-bar .bt{display:flex;justify-content:space-between;font-size:13px;opacity:.9;margin-bottom:6px}
@@ -610,6 +611,21 @@ html[data-lang="en"] .hgrid .facts b{font-size:19px;white-space:nowrap}
 @media (max-width:820px){.fz-free .fz-two{flex-direction:column}.fz-free .fz-ok{justify-self:start}.fz-free .fz-h{flex-wrap:wrap}.fz-free .fz-two em{margin-left:40px}}
 .fz-cards{grid-template-columns:1fr}   /* 只剩积分怎么来一张，拉通 */
 .fz-li.one{grid-template-columns:1fr}
+/* 12-05 用户：关于费用一屏放得下（笔记本、手机电脑版模式）——压缩上下留白，四条积分来源两列（四列会折出单字） */
+#fee{padding:40px 0}
+#fee h2{margin:4px 0 6px}
+#fee .sub{font-size:17px}
+#fee .fz-free{padding:16px 22px 14px;gap:12px}
+#fee .fz-bar{padding:10px 14px 8px}
+#fee .fbot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
+#fee .fbot .ft{margin:0;text-align:left}
+#fee .fbot .fz-ok{margin:0!important;font-size:13.5px;color:#fff}
+#fee .fz-cards{margin-top:12px}
+#fee .fz-c{padding:16px 22px 14px}
+#fee .fz-hd{margin-bottom:4px}
+#fee .fz-li{gap:4px 14px}
+#fee{padding:32px 0}
+#fee h2{font-size:34px}
 </style>
 <!-- 百度统计 -->
 <script>
@@ -878,9 +894,8 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
           <div class="nm"><span class="l"><span lang="zh">在家管理</span><span lang="en">At home</span></span><span class="r"><span lang="zh">远程管理</span><span lang="en">Remote</span></span></div>
           <div class="row"><span class="home"></span><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m d"></i><i class="m d"></i><i class="m d"></i></div>
           <div class="sb"><span class="l"><span lang="zh">一直免费</span><span lang="en">Always free</span></span><span class="r"><b class="g"><span lang="zh">还能先用 9 个月</span><span lang="en">9 months left to use</span></b><b class="d"><span lang="zh">用过的 3 个月，以后再结清</span><span lang="en">3 used months, settle later</span></b></span></div>
-          <div class="ft"><span lang="zh">12 个月都用完：只暂停远程，在家照常，不算欠费</span><span lang="en">All 12 used: only remote pauses — never "overdue"</span></div>
+          <div class="fbot"><div class="ft"><span lang="zh">12 个月都用完：只暂停远程，在家照常，不算欠费</span><span lang="en">All 12 used: only remote pauses — never "overdue"</span></div><div class="fz-ok"><span>✓ <span lang="zh">不会自动扣费</span><span lang="en">Never auto-charged</span></span><span>✓ <span lang="zh">不结清也不断网</span><span lang="en">No cut-off if you don't settle</span></span><span>✓ <span lang="zh">全家一起用</span><span lang="en">The whole family</span></span></div></div>
         </div>
-        <div class="fz-ok"><span>✓ <span lang="zh">不会自动扣费</span><span lang="en">Never auto-charged</span></span><span>✓ <span lang="zh">不结清也不断网</span><span lang="en">No cut-off if you don't settle</span></span><span>✓ <span lang="zh">全家一起用</span><span lang="en">The whole family</span></span></div>
       </div>
       <div class="fz-cards">
         <div class="card fz-c">
