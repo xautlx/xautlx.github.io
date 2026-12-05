@@ -612,20 +612,22 @@ html[data-lang="en"] .hgrid .facts b{font-size:19px;white-space:nowrap}
 .fz-cards{grid-template-columns:1fr}   /* 只剩积分怎么来一张，拉通 */
 .fz-li.one{grid-template-columns:1fr}
 /* 12-05 用户：关于费用一屏放得下（笔记本、手机电脑版模式）——压缩上下留白，四条积分来源两列（四列会折出单字） */
-#fee{padding:40px 0}
 #fee h2{margin:4px 0 6px}
 #fee .sub{font-size:17px}
-#fee .fz-free{padding:16px 22px 14px;gap:12px}
-#fee .fz-bar{padding:10px 14px 8px}
-#fee .fbot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
+#fee .fz-free{padding:20px 24px 18px;gap:16px}
+#fee .fz-bar{padding:12px 16px 10px}
+#fee .fbot{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:10px}
 #fee .fbot .ft{margin:0;text-align:left}
 #fee .fbot .fz-ok{margin:0!important;font-size:13.5px;color:#fff}
-#fee .fz-cards{margin-top:12px}
-#fee .fz-c{padding:16px 22px 14px}
+#fee .fz-cards{margin-top:16px}
+#fee .fz-c{padding:20px 24px 18px}
 #fee .fz-hd{margin-bottom:4px}
-#fee .fz-li{gap:4px 14px}
-#fee{padding:32px 0}
-#fee h2{font-size:34px}
+#fee .fz-li{gap:8px 14px}
+#fee .fz-aim{margin-left:auto;padding-left:16px;text-align:right;font-size:13px;color:var(--t3)}   /* 12-05 用户：放在「积分怎么来」标题行右侧 */
+#fee .fz-hd h4{flex:none;white-space:nowrap}
+@media (max-width:820px){#fee .fz-hd{flex-wrap:wrap}#fee .fz-aim{flex-basis:100%;margin-left:0;padding-left:0;text-align:left}}
+#fee{padding:44px 0;scroll-margin-top:-30px}   /* 上留白比其他区块少 20px，跳转定位跟着少减 20px，标题落点和其他菜单一致 */
+#fee h2{font-size:36px}
 </style>
 <!-- 百度统计 -->
 <script>
@@ -899,7 +901,7 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
       </div>
       <div class="fz-cards">
         <div class="card fz-c">
-          <div class="fz-hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6 1 .6 1.6V16h6v-.6c0-.6.2-1.2.6-1.6A6 6 0 0 0 12 3z"/></svg></div><h4><span lang="zh">积分怎么来<small class="plan">（规划中）</small></span><span lang="en">How to earn points<small class="plan"> (planned)</small></span></h4></div>
+          <div class="fz-hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6 1 .6 1.6V16h6v-.6c0-.6.2-1.2.6-1.6A6 6 0 0 0 12 3z"/></svg></div><h4><span lang="zh">积分怎么来<small class="plan">（规划中）</small></span><span lang="en">How to earn points<small class="plan"> (planned)</small></span></h4><span class="fz-aim"><span lang="zh">坚持产品价值为导向，努力实现最低费用甚至“免费”与项目持续发展的最佳平衡</span><span lang="en">Value first: the lowest possible cost — even “free” — balanced with keeping the project going.</span></span></div>
           <p><span lang="zh">以后结清主要用积分，积分不够时才补差价。积分可以这样挣：</span><span lang="en">Settling will mostly use points; you only top up the difference. Earn points by:</span></p>
           <ul class="fz-li">
             <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><b><span lang="zh">邀请新家庭</span><span lang="en">Invite a new family</span></b><small><span lang="zh">介绍朋友家用上一点守护，两家都能得积分</span><span lang="en">Both families earn points when a friend starts using Doti</span></small></div></li>
