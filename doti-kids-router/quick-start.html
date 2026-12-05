@@ -32,7 +32,7 @@
       "name": "和路由器自带的家长控制、定时断网有什么不同？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "路由器自带的家长控制大多按「几点到几点能上网」或到点断网来管，规则清楚、设置简单，适合作息固定的家庭。一点守护换了个思路：不规定时段，孩子什么时候开始用就从什么时候计时，「用一会儿、歇一会儿」自动轮换；到点只是变慢，不会正聊着天就被掐断，家长也不用当那个喊停的人。需要固定作息的，睡觉、吃饭、网课时段也能单独安排。"
+        "text": "路由器自带的家长控制大多按「几点到几点能上网」或到点断网来管，适合作息固定的家庭。一点守护换了个思路：不规定时段，孩子什么时候开始用就从什么时候计时，「用一会儿、歇一会儿」自动轮换；到点只是变慢，不会正聊着天就被掐断，家长也不用当那个喊停的人。需要固定作息的，睡觉、吃饭、网课时段也能单独安排。"
       }
     },
     {
@@ -65,14 +65,6 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "路由器只能管连着它的 WiFi：孩子的手机用自己的流量卡上网时管不到，这时要配合手机自带的屏幕使用时间。一点守护也不按 App 单独计时，管的是总的上网时长和节奏。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "要花钱吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "现在免费使用，在家管理、远程管理都不收费，也不会自动扣费。以后如果有调整，至少提前 3 个月在小程序里告诉大家。"
       }
     }
   ]
@@ -252,6 +244,29 @@ footer a:hover{color:var(--brand)}
 }
 /* 界面一览只在电脑端有（首页窄屏不显示那一块），菜单项跟着藏 */
 @media (max-width:900px){.nav-shots{display:none!important}}
+
+/* 用户群码（DSN 350，用户 12-05：自己刷机安装的用户最需要；放页头显眼处，先告诉用户装的过程中遇到任何问题随时扫码进群问；英文版不显示） */
+.gcard{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:720px;margin-top:20px;padding:18px 20px 18px 22px;border-radius:18px;background:linear-gradient(135deg,var(--brand-soft),var(--card));border:2px solid color-mix(in srgb,var(--brand) 45%,transparent);box-shadow:var(--shadow);scroll-margin-top:90px}
+.gcard .gt1{font-size:17px;font-weight:800;color:var(--t1);line-height:1.6}
+.gcard .gt2{font-size:13px;color:var(--t3);margin-top:6px;line-height:1.7}
+.gcard .gt2 .wx{display:none;color:var(--brand);font-weight:700}
+html.inwx .gcard .gt2 .wx{display:inline}
+.gcard .qbox{flex:0 0 auto;width:150px;padding:8px 8px 6px;border-radius:14px;background:#fff;text-align:center;color:#1e1442}
+.gcard .qbox svg{display:block;width:134px;height:134px;margin:0 auto}
+.gcard .qbox .q-t{font-size:11.5px;color:#666;margin-top:2px}
+.gcard .qbox.off{display:flex;flex-direction:column;justify-content:center;min-height:150px;font-size:12.5px;line-height:1.7;color:#555}
+.gcard .gtag{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700}
+/* 第 4 步小程序码（12-05 用户：扫码直接打开小程序；普通链接码 doti.top/b/?src=quickstart，和群码样式区分开：用 DOTI-XXXX-ADMIN 同一紫色渐变（用户 12-05）+ 中间小程序 logo；英文版不显示） */
+.mpbox{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
+.mpq{flex:0 0 auto;width:196px;padding:10px 10px 8px;border-radius:16px;background:var(--hero);text-align:center;color:#fff}
+.mpq .mtag{display:block;white-space:nowrap;margin:2px 0 8px;color:#fff;font-size:13.5px;font-weight:800;letter-spacing:.5px}
+.mpq .mq{position:relative;width:158px;height:158px;margin:0 auto;padding:6px;border-radius:12px;background:#fff;box-sizing:border-box}
+.mpq .mq svg{display:block;width:146px;height:146px}
+.mpq .mq img{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;padding:3px;border-radius:9px;background:#fff}
+.mpq .mt{font-size:12px;color:rgba(255,255,255,.88);margin-top:6px;line-height:1.5}
+.mpbox .wx{margin-top:0}
+.gq-ask{display:inline-block;margin-top:6px;font-weight:600}
+@media (max-width:640px){.gcard{flex-direction:column;align-items:flex-start}.gcard .qbox{align-self:center}}
 </style>
 <!-- 百度统计 -->
 <script>
@@ -279,7 +294,7 @@ var _hmt = _hmt || [];
       <a href="./#trust"><span lang="zh">使用安心</span><span lang="en">Peace of mind</span></a>
       <a href="./#fee"><span lang="zh">关于费用</span><span lang="en">Costs</span></a>
       <a href="./#shots" class="nav-shots"><span lang="zh">界面一览</span><span lang="en">Screenshots</span></a>
-      <a class="qs on" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span lang="zh">快速开始</span><span lang="en">Quick Start</span></a>
+      <a class="qs on" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 5 5M17 13l2-8"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01"/></svg><span lang="zh">快速开始</span><span lang="en">Quick Start</span></a>
     </nav>
     <div class="tools">
       <button class="tbtn" id="lang" type="button" aria-label="Language"><span lang="zh">EN</span><span lang="en">中文</span></button>
@@ -301,7 +316,14 @@ var _hmt = _hmt || [];
       <span><i>💻</i><span lang="zh">一台电脑</span><span lang="en">A computer</span></span>
       <span><i>📱</i><span lang="zh">一部装了微信的手机</span><span lang="en">A phone with WeChat</span></span>
     </div>
-    <div class="note buy"><i class="ic">💡</i><div><span lang="zh"><span class="b">费用：</span>现在免费使用，在家管理、远程管理都不收费（<a href="./#fee">关于费用</a>）。</span><span lang="en"><span class="b">Cost:</span> free to use for now — both managing at home and remote management (<a href="./#fee">about costs</a>).</span></div></div>
+    <div class="gcard" id="group" lang="zh">
+      <div>
+        <div class="gtag">遇到问题 · 加用户群</div>
+        <div class="gt1">安装过程中遇到任何问题，随时微信扫码加入一点守护用户交流群，在群里问</div>
+        <div class="gt2"><span class="wx">长按识别二维码 · </span>二维码每周更新；扫不进时在小程序「一点守护」里联系客服</div>
+      </div>
+      <div class="qbox off" id="gq">二维码加载中…</div>
+    </div>
     <div class="note buy"><i class="ic">🎁</i><div><span lang="zh"><span class="b">不想折腾？</span>打开微信小程序「一点守护」，点「联系客服」，咨询当前是否可提供预装路由器或预装服务。</span><span lang="en"><span class="b">Rather skip the tinkering?</span> Open the “一点守护” mini program in WeChat, tap “Contact us” and ask whether a pre-installed router or installation service is currently available.</span></div></div>
   </div>
 
@@ -357,7 +379,7 @@ var _hmt = _hmt || [];
         <div class="pane on" id="pa">
           <p class="p"><span lang="zh">还在刚才的 SSH 里，执行下面这条命令。它会检查系统、自动补装需要的组件、下载最新版对应的安装包（22.03–24.10 用 ipk，25.x 用 apk）、校验后装好，升级程序也会自动补装：</span><span lang="en">In the same SSH session, run this. It checks the system, fetches any missing components, downloads the right package for it (ipk for 22.03–24.10, apk for 25.x), verifies and installs it; the updater installs itself too:</span></p>
           <div class="copy"><code>cd /tmp &amp;&amp; wget -O install.sh https://gitee.com/xautlx/doti-kids-router/raw/main/install.sh &amp;&amp; sh install.sh</code><button type="button" data-copy="cd /tmp &amp;&amp; wget -O install.sh https://gitee.com/xautlx/doti-kids-router/raw/main/install.sh &amp;&amp; sh install.sh"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
-          <div class="note"><i class="ic">⏱️</i><div><span lang="zh">一般半分钟左右装好。如果提示软件源更新失败或缺组件，见常见问题「<a href="#feeds">安装时提示软件源更新失败、缺组件？</a>」。</span><span lang="en">It usually takes about half a minute. If it says the feed update failed or a component is missing, see the FAQ “<a href="#feeds">Feed update failed or a component missing?</a>”.</span></div></div>
+          <div class="note"><i class="ic">⏱️</i><div><span lang="zh">一般半分钟左右装好。如果提示软件源更新失败或缺组件，见常见问题「<a href="#feeds">安装时提示软件源更新失败、缺组件？</a>」。<br><a class="gq-ask" href="#group">装不上？扫码进用户群问 ↑</a></span><span lang="en">It usually takes about half a minute. If it says the feed update failed or a component is missing, see the FAQ “<a href="#feeds">Feed update failed or a component missing?</a>”.</span></div></div>
         </div>
         <div class="pane" id="pb">
           <p class="p"><span lang="zh">不想用命令行，就用电脑下载 <span class="kbd">doti-kids-router_all.ipk</span>（在下面任一发布页的最新版里），再到路由器管理页上传。<span class="b">只适用于 22.03–24.10</span>：25.x 的管理页只装有官方签名的包，请用上面的命令装。</span><span lang="en">Prefer not to use the command line? Download <span class="kbd">doti-kids-router_all.ipk</span> from the latest release on either page and upload it in the web admin. <span class="b">22.03–24.10 only</span>: on 25.x the web admin only installs officially signed packages, so use the command above.</span></p>
@@ -381,7 +403,7 @@ var _hmt = _hmt || [];
         <div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.4a9.3 9.3 0 0 1 12.4 0M9.1 15.8a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>DOTI-XXXX-ADMIN</div>
         <div class="note alert"><i class="ic">⏱</i><div><span lang="zh"><span class="big">这个无密码的家长 WiFi 默认只开放 30 分钟，到时自动关闭。</span><span class="b">不用着急：错过了就把路由器断电再开，会重新开放 30 分钟。</span><span class="why">为什么这么设计？方便与安全的两头兼顾：</span>新安装程序还没绑定时故意不设密码，是为了装好拿手机一连就能绑，不用先去路由器后台找密码、抄密码。但开放的 WiFi 谁都能连，一直开着就容易被其他人连上蹭网，甚至会有安全风险。所以只开 30 分钟，想再开得断电重启路由器——能碰到路由器的，基本就是它的主人。绑定时会给它设上密码，之后就是普通的加密 WiFi。</span><span lang="en"><span class="big">This password-free parents’ WiFi stays open for 30 minutes by default, then closes on its own.</span><span class="b">No rush: if you miss it, power-cycle the router and it opens for another 30 minutes.</span><span class="why">Why this design? Convenience and safety, both:</span>It has no password before pairing so you can just join it on your phone and pair — no digging through the router admin for a password. But anyone can join an open WiFi — left open, others could hop on and use it, or worse, pose a security risk. So it opens for 30 minutes, and reopening needs a power cycle — whoever can reach the router is almost certainly its owner. Pairing then sets a password, and from there it’s an ordinary encrypted WiFi.</span></div></div>
         <p><span lang="zh">手机连上它，打开微信小程序「一点守护」，按提示绑定路由器、给家长 WiFi 设个密码就好了；孩子的 WiFi 进小程序后按引导再连。</span><span lang="en">Join it on your phone, open the “一点守护” mini program in WeChat, and follow the prompts to pair the router and give the parents’ WiFi a password; the mini program then walks you through connecting the kids’ devices.</span></p>
-        <div class="wx"><img src="assets/intro-wechat.svg" alt=""><span lang="zh">微信里搜索「一点守护」</span><span lang="en">Search WeChat for “一点守护”</span></div>
+        <div class="mpbox"><div class="mpq" lang="zh"><div class="mtag">第 4 步 · 打开小程序绑定</div><div class="mq" id="mpq"></div><div class="mt">手机连上家长 WiFi 后，<br>微信扫码打开小程序</div></div><div class="wx"><img src="assets/intro-wechat.svg" alt=""><span lang="zh">或者微信里搜索「一点守护」</span><span lang="en">Search WeChat for “一点守护”</span></div></div>
         <div class="note"><i class="ic">✅</i><div><span lang="zh">XXXX 是路由器的 4 位编号，安装完成时命令行里会显示完整名字；一开始不用密码，绑定时会给它设上密码，名字不变。</span><span lang="en">XXXX is the router’s 4-character code — the install command prints the full name when it finishes. It starts with no password; pairing adds one and keeps the name.</span></div></div>
         <div class="note"><i class="ic">🔑</i><div><span lang="zh"><span class="b">路由器管理页的 root 密码：</span>原来没设的，绑定后自动设成家长 WiFi 密码，以后改家长 WiFi 密码时一起改；自己设过的不动。家长 WiFi 密码随时能在小程序「路由器」页查看，它也是路由器管理页的密码。</span><span lang="en"><span class="b">Router admin (root) password:</span> if you never set one, pairing sets it to the parents’ WiFi password and keeps it in step when you change that password; one you set yourself is left alone. You can look up the parents’ WiFi password any time on the mini program’s Router page — it’s also the router admin password.</span></div></div>
         <div class="note"><i class="ic">👉</i><div><span lang="zh"><span class="b">接下来：</span>跟着小程序给每个孩子设好 WiFi 和规则，孩子的手机、平板、电视连上自己的 WiFi，就开始管理了。</span><span lang="en"><span class="b">Next:</span> follow the mini program to set up each kid’s WiFi and rules. Once their phones, tablets and TVs join their own WiFi, Doti takes it from there.</span></div></div>
@@ -401,7 +423,7 @@ var _hmt = _hmt || [];
         <h2><span class="n">?</span><span lang="zh">常见问题</span><span lang="en">FAQ</span></h2>
         <dl class="faq">
           <dt id="what"><span lang="zh">一点守护是什么？</span><span lang="en">What is Doti?</span></dt><dd><span lang="zh">一点守护是装在 OpenWrt 路由器上的孩子上网时间管理插件。孩子的手机、平板连单独的孩子 WiFi，开始用才计时，用满一轮（比如 30 分钟）网速自动降下来，歇够一段（比如 60 分钟）自动恢复；到点只限速不断网，回消息、查资料还能用。家长在微信小程序「一点守护」里管理，在家、在外面都能管，孩子设备上什么都不用装。</span><span lang="en">Doti is a screen-time package for OpenWrt routers. Kids’ phones and tablets join their own Wi-Fi; the clock starts when they start, the speed drops after one round (say 30 minutes) and comes back after a rest (say 60 minutes). Time’s up only slows things down — messages and homework lookups still work. Parents manage it from the WeChat mini program “一点守护”, at home or away, with nothing installed on the kids’ devices.</span></dd>
-          <dt id="vs-timer"><span lang="zh">和路由器自带的家长控制、定时断网有什么不同？</span><span lang="en">How is this different from the router’s own parental controls or scheduled cut-offs?</span></dt><dd><span lang="zh">路由器自带的家长控制大多按「几点到几点能上网」或到点断网来管，规则清楚、设置简单，适合作息固定的家庭。一点守护换了个思路：不规定时段，孩子什么时候开始用就从什么时候计时，「用一会儿、歇一会儿」自动轮换；到点只是变慢，不会正聊着天就被掐断，家长也不用当那个喊停的人。需要固定作息的，睡觉、吃饭、网课时段也能单独安排。</span><span lang="en">Most built-in parental controls work by time slots (“online from X to Y”) or a hard cut-off — clear and simple, and a good fit for families with a fixed routine. Doti takes another route: no slots, the clock starts when the kids start, and “use a while, rest a while” rotates on its own. Time’s up only slows things down, so nobody gets cut off mid-chat and the parent doesn’t have to be the one saying stop. Bedtime, meals and online classes can still get their own fixed schedule.</span></dd>
+          <dt id="vs-timer"><span lang="zh">和路由器自带的家长控制、定时断网有什么不同？</span><span lang="en">How is this different from the router’s own parental controls or scheduled cut-offs?</span></dt><dd><span lang="zh">路由器自带的家长控制大多按「几点到几点能上网」或到点断网来管，适合作息固定的家庭。一点守护换了个思路：不规定时段，孩子什么时候开始用就从什么时候计时，「用一会儿、歇一会儿」自动轮换；到点只是变慢，不会正聊着天就被掐断，家长也不用当那个喊停的人。需要固定作息的，睡觉、吃饭、网课时段也能单独安排。</span><span lang="en">Most built-in parental controls work by time slots (“online from X to Y”) or a hard cut-off, which suits families with a fixed routine. Doti takes another route: no slots, the clock starts when the kids start, and “use a while, rest a while” rotates on its own. Time’s up only slows things down, so nobody gets cut off mid-chat and the parent doesn’t have to be the one saying stop. Bedtime, meals and online classes can still get their own fixed schedule.</span></dd>
           <dt id="devices"><span lang="zh">孩子有好几台设备，换着用能绕过去吗？</span><span lang="en">Can kids get around it by switching devices?</span></dt><dd><span lang="zh">不能。一点守护按孩子管，不按设备管：同一个孩子 WiFi 下的手机、平板、电脑合在一起算时长，手机到点换平板也一样慢。最多三个孩子 WiFi，各用各的规则；家长 WiFi 不受限。</span><span lang="en">No. Doti times each kid, not each device: the phone, tablet and computer on one kid’s Wi-Fi share one clock, so switching from the phone to the tablet doesn’t help. Up to three kids’ Wi-Fi networks, each with its own rules; the parents’ Wi-Fi is never limited.</span></dd>
           <dt id="routers"><span lang="zh">支持哪些路由器？</span><span lang="en">Which routers does it support?</span></dt><dd><span lang="zh">官方 OpenWrt 22.03 及以上都能装（依赖 firewall4 / nftables）；纯脚本，和 CPU 架构无关，8MB 闪存的老路由器也能装（安装前剩余空间至少 800KB）。实测过斐讯 K2P（OpenWrt 22.03、24.10、25.12）和斐讯 K2（24.10）；ImmortalWrt 等基于新版 OpenWrt 的固件一般也能装。原装系统不是 OpenWrt 的，见第 1 步。</span><span lang="en">Official OpenWrt 22.03 or later (it needs firewall4 / nftables). It’s pure script, so any CPU architecture works, even 8 MB-flash routers (at least 800 KB free before installing). Tested on the Phicomm K2P (OpenWrt 22.03, 24.10, 25.12) and Phicomm K2 (24.10); ImmortalWrt and other firmware based on recent OpenWrt usually work too. Stock firmware isn’t OpenWrt? See step 1.</span></dd>
           <dt id="privacy"><span lang="zh">会看孩子上了哪些网站吗？</span><span lang="en">Does it see which sites kids visit?</span></dt><dd><span lang="zh">不会。一点守护只管网速和时长，不记录孩子访问了哪些网站。成人、赌博、诈骗网站始终屏蔽；游戏、短视频和直播、影视网站可以按孩子单独选择屏蔽。在家时手机直接和路由器通信，管理操作不经过云端；WiFi 密码只存在路由器和你们自己的设备上。</span><span lang="en">No. Doti manages speed and duration only and never records which sites kids visit. Adult, gambling and scam sites are always blocked; games, short video &amp; live streaming and films &amp; series can be blocked per kid. At home your phone talks to the router directly and management skips the cloud; Wi-Fi passwords stay on the router and your own devices.</span></dd>
@@ -418,17 +440,17 @@ var _hmt = _hmt || [];
             <div class="copy"><code>sed -i 's_downloads.openwrt.org_mirrors.tuna.tsinghua.edu.cn/openwrt_' /etc/opkg/distfeeds.conf</code><button type="button" data-copy="sed -i 's_downloads.openwrt.org_mirrors.tuna.tsinghua.edu.cn/openwrt_' /etc/opkg/distfeeds.conf"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
             <div class="lbl"><span lang="zh">换清华镜像 · 25.x</span><span lang="en">Tsinghua mirror · 25.x</span></div>
             <div class="copy"><code>sed -i 's_downloads.openwrt.org_mirrors.tuna.tsinghua.edu.cn/openwrt_' /etc/apk/repositories.d/distfeeds.list</code><button type="button" data-copy="sed -i 's_downloads.openwrt.org_mirrors.tuna.tsinghua.edu.cn/openwrt_' /etc/apk/repositories.d/distfeeds.list"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+                      <p class="p" lang="zh"><a class="gq-ask" href="#group">装不上？扫码进用户群问 ↑</a></p>
           </dd>
           <dt><span lang="zh">安装命令报错、装不上？</span><span lang="en">The install command fails?</span></dt><dd><span lang="zh">软件源相关的报错见上一条；剩余空间不足 800KB 的路由器也装不了；第三方或厂商固件装不上时，见第 1 步「原装系统不是 OpenWrt？」。</span><span lang="en">For feed-related errors, see the previous question. Routers with under 800 KB free can’t install it. If third-party or vendor firmware won’t take it, see “Stock firmware isn’t OpenWrt?” in step 1.</span></dd>
           <dt><span lang="zh">搜不到 DOTI-XXXX-ADMIN？</span><span lang="en">Can’t see DOTI-XXXX-ADMIN?</span></dt><dd><span lang="zh">装好后要等 1–2 分钟；超过 30 分钟没绑定会自动关闭，把路由器断电再开就会重新出现。</span><span lang="en">Give it 1–2 minutes after installing. It closes after 30 minutes if unpaired — power-cycle the router to bring it back.</span></dd>
           <dt id="root-pw"><span lang="zh">装好后进路由器后台要密码？</span><span lang="en">The router admin asks for a password after installing?</span></dt><dd><span lang="zh">自己刷机安装、root 原来没设密码的，不用密码的家长 WiFi 开放的这 30 分钟里，路由器后台（LuCI / SSH）的 root 临时用默认密码 <code>Passwd4Doti</code>，免得连上家长 WiFi 的人直接进后台；家长 WiFi 关闭后恢复原样（空密码）。绑定后 root 密码换成家长 WiFi 密码。想用自己的密码可以执行 <code>passwd</code> 修改，自己改过的不会被动。</span><span lang="en">If you installed it yourself and root had no password, then while the password-free parents’ Wi-Fi is open (those 30 minutes) the router admin (LuCI / SSH) temporarily uses the default root password <code>Passwd4Doti</code>, so whoever joins that Wi-Fi can’t walk straight into the admin. Once the parents’ Wi-Fi closes, root goes back to how it was (no password). After pairing, the root password becomes the parents’ Wi-Fi password. Want your own? Run <code>passwd</code> — a password you set yourself is never touched.</span></dd>
-          <dt><span lang="zh">要花钱吗？</span><span lang="en">Does it cost anything?</span></dt><dd><span lang="zh">现在免费使用，在家管理、远程管理都不收费，也不会自动扣费。以后如果有调整，至少提前 3 个月在小程序里告诉大家。详见<a href="./#fee">首页「关于费用」</a>。</span><span lang="en">It's free to use for now — both at home and remotely — and nothing is ever charged automatically. If that changes, we'll say so in the mini program at least 3 months ahead. See <a href="./#fee">About costs on the home page</a>.</span></dd>
         </dl>
       </section>
 
       <section class="step done">
         <h2><span lang="zh">遇到问题？</span><span lang="en">Need help?</span></h2>
-        <p><span lang="zh">在小程序「一点守护」里点「联系客服」，或者到开源仓库提问。</span><span lang="en">Tap “Contact us” in the 一点守护 mini program, or open an issue in the repository. If it won’t install or you’d rather not bother, ask us whether a pre-installed router or installation service is currently available.</span></p>
+        <p><span lang="zh">安装遇到问题，<a href="#group">扫页面上方的二维码进用户群</a>在群里问；也可以在小程序「一点守护」里点「联系客服」，或者到开源仓库提问。</span><span lang="en">Tap “Contact us” in the 一点守护 mini program, or open an issue in the repository. If it won’t install or you’d rather not bother, ask us whether a pre-installed router or installation service is currently available.</span></p>
         <div class="helps">
           <a class="btn" href="https://gitee.com/xautlx/doti-kids-router" target="_blank" rel="noopener">gitee</a>
           <a class="btn" href="https://github.com/xautlx/doti-kids-router" target="_blank" rel="noopener">GitHub</a>
@@ -539,6 +561,29 @@ var _hmt = _hmt || [];
     ph.addEventListener('pointerdown', function () { if (!hit) { hit = true; ev('demo', 'touch'); vpv('demo-touch') } })
     ph.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-a]'); if (b) ev('demo', b.getAttribute('data-a')) })
   }
+})();
+</script>
+<script src="assets/qrcode.js?v=18ae399f"></script>
+<script>
+// 第 4 步小程序码：普通链接码（DSN 340 同一做法），微信扫码经 doti.top/b/ 打开小程序；src=quickstart 区分来源；纠错 H 级，中间压小程序 logo
+(function(){
+  var b=document.getElementById('mpq');if(!b||typeof qrcode!=='function')return;
+  var q=qrcode(0,'H');q.addData('https://doti.top/b/?src=quickstart');q.make();
+  b.innerHTML=q.createSvgTag({cellSize:4,margin:1})+'<img src="assets/logo.svg" alt="">';
+})();
+// 用户群码（DSN 350）：和首页 #group 同一做法——只从站内 group.json 取群链接、本地画码；群满了或过了 expires 改成提示联系客服
+(function(){
+  var box=document.getElementById('gq');if(!box)return;
+  if(/MicroMessenger/i.test(navigator.userAgent))document.documentElement.classList.add('inwx');   // 在微信里打开：提示长按识别
+  function off(t){box.className='qbox off';box.textContent=t}
+  var d=new Date(),day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  fetch('group.json?d='+day,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(g){
+    if(!g||typeof g.url!=='string'||!/^https:\/\/weixin\.qq\.com\/g\//.test(g.url))return off('暂时看不到二维码，请在小程序里联系客服');
+    if(g.full)return off('群已经满了，请在小程序里联系客服拉你进群');
+    if(g.expires&&day>g.expires)return off('二维码正在更新，请稍后再来，或在小程序里联系客服');
+    var q=qrcode(0,'M');q.addData(g.url);q.make();
+    box.className='qbox';box.innerHTML=q.createSvgTag({cellSize:4,margin:2})+'<div class="q-t">微信扫码进群</div>';
+  }).catch(function(){off('暂时看不到二维码，请在小程序里联系客服')});
 })();
 </script>
 </body>

@@ -1283,21 +1283,68 @@
         }
         function periodEnd(t) {
             const d = new Date((t + 8 * 3600) * 1e3);
-            return Date.UTC(d.getUTCFullYear() + 1, d.getUTCMonth() + 1, 1) / 1e3 - 8 * 3600;
+            return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 10, 1) / 1e3 - 8 * 3600;
         }
         function pay(action) {
+            const t = now(), DAY = 86400;
             if (action === "status") return {
                 ok: true,
                 enabled: true,
-                price: {
-                    fee: 3600,
-                    base: 6e3
+                perMonth: 500,
+                value: {
+                    invite: 1500,
+                    checkin: 15,
+                    share: 500,
+                    video: 30
                 },
-                records: []
+                until: periodEnd(t),
+                left: 10,
+                used: 2,
+                serviceAt: t - 70 * DAY,
+                points: {
+                    bal: 1200,
+                    soon: [ {
+                        n: 600,
+                        exp: t + 20 * DAY
+                    } ]
+                },
+                records: [],
+                log: [ {
+                    at: t - DAY,
+                    kind: "earn",
+                    src: "checkin",
+                    n: 15
+                }, {
+                    at: t - 6 * DAY,
+                    kind: "earn",
+                    src: "invite",
+                    n: 1500
+                }, {
+                    at: t - 9 * DAY,
+                    kind: "earn",
+                    src: "checkin",
+                    n: 15
+                } ],
+                invite: {
+                    code: "7K3PQR",
+                    max: 3,
+                    used: 1,
+                    list: [ {
+                        at: t - 13 * DAY,
+                        due: t - 6 * DAY,
+                        status: "credited",
+                        got: true
+                    }, {
+                        at: t - 2 * DAY,
+                        due: t + 5 * DAY,
+                        status: "pending",
+                        got: false
+                    } ]
+                }
             };
             throw {
                 code: "DEMO",
-                msg: "示例里不能付款"
+                msg: "示例里不能结清"
             };
         }
         function cloud(op, q) {
@@ -1352,7 +1399,7 @@
                 ok: true,
                 open: true,
                 until: periodEnd(t),
-                serviceAt: t - 30 * DAY,
+                serviceAt: t - 70 * DAY,
                 seenAt: t
             };
             throw {

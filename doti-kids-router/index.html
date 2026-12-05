@@ -56,7 +56,7 @@
     "固定时段：睡觉、吃饭、网课时段单独安排",
     "每天最多时长",
     "网站屏蔽：成人、赌博、诈骗始终屏蔽；游戏、短视频和直播、影视可选",
-    "微信小程序管理，在家直连路由器，不在家经云端远程管理",
+    "微信小程序管理：在家管理连上家长 WiFi 直接操作，不在家经云端远程管理",
     "全家一起管：爷爷奶奶点一下邀请就能一起管",
     "孩子拍照打卡找家长要时间",
     "只管时间，不看内容：不记录孩子访问了哪些网站"
@@ -161,8 +161,8 @@ h1 em{font-style:normal;background:var(--hero);-webkit-background-clip:text;back
 .btn.p:hover{transform:translateY(-1px)}
 .btn.g{background:var(--card);border-color:var(--line);color:var(--t1)}
 .btn.g:hover{border-color:var(--brand);color:var(--brand)}
-.btn.qs{background:var(--card);border:2px solid var(--brand);color:var(--brand)}
-.btn.qs:hover{background:var(--brand-soft)}
+.btn.qs{background:var(--hero);color:#fff;box-shadow:0 12px 30px rgba(91,59,255,.35)}   /* 12-05 用户：和「微信搜」按钮同样高亮 */
+.btn.qs:hover{transform:translateY(-1px)}
 .btn.qs svg{width:20px;height:20px}
 .btn img{width:22px;height:22px}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line);color:var(--t3);font-size:14px}
@@ -565,6 +565,51 @@ html[data-lang="en"] .hgrid .facts b{font-size:19px;white-space:nowrap}
 .zoombox.on{display:flex}
 .zoombox img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media (max-width:900px){#shots,.nav-shots{display:none!important}}
+
+/* DSN 340 扫码入口 */
+/* 首屏小卡：贴在「微信搜」按钮右边、底边和按钮对齐，往上占右侧空白，不增加首屏高度 */
+.hctas{position:relative;align-self:flex-start}
+.hctas .qrc{position:absolute;left:calc(100% + 18px);bottom:0;width:174px}
+.qrc b,.qrc small{white-space:nowrap}
+.qrc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 10px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qrc img{width:112px;height:112px;border-radius:10px;display:block}
+.qrc b{display:block;font-size:14px;color:var(--t1)}.qrc small{display:block;font-size:12px;color:var(--t3);line-height:1.5;margin-top:2px}
+.hrow .ctas{align-items:center}
+.ob{display:flex;gap:28px;align-items:center;justify-content:center;margin-top:30px}
+.ob .qrbig{padding:12px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ob .qrbig img{width:150px;height:150px;display:block}
+.ob .t{text-align:left}.ob .t .h{font-size:20px;font-weight:800}.ob .t .s{color:var(--t3);font-size:15px;margin-top:6px}
+.ob .sw{margin-top:14px}.ob .sw .search{margin:0;display:inline-flex}.ob{margin-bottom:18px}
+.mpbtn{position:relative}
+.mpop{position:absolute;right:0;top:46px;width:200px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg);text-align:center;font-size:13px;color:var(--t2);display:none;z-index:30}
+.mpop img{width:160px;height:160px;display:block;margin:0 auto 6px}
+.mpbtn.open .mpop,.mpbtn:hover .mpop{display:block}
+@media (max-width:1080px){.qrc,.ob .qrbig,.mpbtn{display:none}}
+/* DSN 340 费用 */
+.fz-bar{position:relative;z-index:1;grid-column:1/-1;margin-top:4px;padding:14px 16px 10px;border-radius:16px;background:rgba(255,255,255,.13)}
+.fz-bar .bt{display:flex;justify-content:space-between;font-size:13px;opacity:.9;margin-bottom:6px}
+.fz-bar .row{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px}
+.fz-bar .home{flex:0 0 22%;background:#22c55e}
+.fz-bar .m{flex:1;background:#bbf7d0}
+/* 时间段（和小程序服务期页 mbar 一致）：上一行在家管理 / 远程管理，下一行一直免费 / 还能先用（左）、用过的等你结清（右），再下一行灰色说明 */
+.fz-bar .nm,.fz-bar .sb{display:flex;gap:2px}
+.fz-bar .nm{font-size:13.5px;font-weight:800;margin:4px 0 6px}
+.fz-bar .sb{font-size:13px;margin-top:7px}
+.fz-bar .nm .l,.fz-bar .sb .l{flex:0 0 22%}
+.fz-bar .nm .r,.fz-bar .sb .r{flex:1;display:flex;justify-content:space-between}
+.fz-bar .sb .l{color:#86efac;font-weight:700}
+.fz-bar .sb b{font-weight:700}.fz-bar .sb .g{color:#bbf7d0}.fz-bar .sb .d{color:#fcd34d}
+.fz-bar .ft{margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.6);text-align:right}
+.fz-bar .nm .l,.fz-bar .nm .r,.fz-bar .sb .l{text-align:center;justify-content:center}
+.fz-bar .m.d{background:repeating-linear-gradient(135deg,#fde68a 0 6px,#f59e0b 6px 12px)}
+.fz-hd h4 .plan{font-size:.78em;font-weight:500;color:var(--t3);margin-left:2px}
+/* 12-04 用户：去掉左侧大字，在家 / 远程两张卡并排，三个勾放到紫卡右下角 */
+.fz-free .fz-two{grid-column:1/-1;flex-direction:row}
+.fz-free .fz-two>div{flex:1}
+.fz-free .fz-ok{grid-column:1/-1;justify-self:end;position:relative;z-index:1;margin:-6px 4px 0!important}
+@media (max-width:820px){.fz-free .fz-two{flex-direction:column}.fz-free .fz-ok{justify-self:start}.fz-free .fz-h{flex-wrap:wrap}.fz-free .fz-two em{margin-left:40px}}
+.fz-cards{grid-template-columns:1fr}   /* 只剩积分怎么来一张，拉通 */
+.fz-li.one{grid-template-columns:1fr}
 </style>
 <!-- 百度统计 -->
 <script>
@@ -599,9 +644,10 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
       <a href="#trust"><span lang="zh">使用安心</span><span lang="en">Peace of mind</span></a>
       <a href="#fee"><span lang="zh">关于费用</span><span lang="en">Costs</span></a>
       <a href="#shots" class="nav-shots"><span lang="zh">界面一览</span><span lang="en">Screenshots</span></a>
-      <a class="qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span lang="zh">快速开始</span><span lang="en">Quick Start</span></a>
+      <a class="qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 5 5M17 13l2-8"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01"/></svg><span lang="zh">快速开始</span><span lang="en">Quick Start</span></a>
     </nav>
     <div class="tools">
+      <span class="tbtn mpbtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v7h-7"/></svg><span lang="zh">小程序</span><span lang="en">Mini program</span><span class="mpop"><img src="assets/mp-qr-site.svg?v=40622f9b" alt=""><span lang="zh">微信扫一扫，打开小程序</span><span lang="en">Scan with WeChat</span></span></span>
       <button class="tbtn" id="lang" type="button" aria-label="Language"><span lang="zh">EN</span><span lang="en">中文</span></button>
       <button class="tbtn" id="theme" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="tbtn gh" href="https://github.com/xautlx/doti-kids-router" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="tbtn gt" lang="zh" href="https://gitee.com/xautlx/doti-kids-router" target="_blank" rel="noopener" title="gitee（国内镜像）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg><span class="gtt">gitee</span></a>
@@ -625,9 +671,10 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
     <div class="hrow">
       <p class="pos"><span lang="zh">装在家里的路由器上，配合微信小程序，轻松管好孩子什么时候上网、用多久。</span><span lang="en">It runs on your home router and works with a WeChat mini program — making it easy to handle when your kids go online and for how long.</span></p>
       <div class="facts2 vb"><div class="fx"><div class="ft"><b lang="zh">自动管</b><b lang="en">Hands-free</b><span lang="zh">用一会儿、慢一会儿，自动轮换</span><span lang="en">online a while, slower a while, on repeat</span></div></div><div class="fx"><div class="ft"><b lang="zh">不固定</b><b lang="en">No fixed slots</b><span lang="zh">孩子什么时候开始用，就从什么时候计时</span><span lang="en">the clock starts when your child starts</span></div></div><div class="fx"><div class="ft"><b lang="zh">不断网</b><b lang="en">Never cut off</b><span lang="zh">到点只限速，消息照常收发</span><span lang="en">slower, but messages still get through</span></div></div><div class="fx"><div class="ft"><b lang="zh">零安装</b><b lang="en">Nothing to install</b><span lang="zh">装在路由器上，孩子设备什么都不用装</span><span lang="en">runs on the router, no apps on kids' devices</span></div></div></div>
-      <div class="ctas">
+      <div class="ctas hctas">
+        <a class="btn qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 5 5M17 13l2-8"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01"/></svg><span lang="zh">自己装到 OpenWrt 路由器</span><span lang="en">Install on your OpenWrt router</span></a>
         <a class="btn p" href="#start"><img src="assets/intro-wechat.svg" alt=""><span lang="zh">微信搜「一点守护」，先模拟体验</span><span lang="en">Try it in WeChat: search “一点守护”</span></a>
-        <a class="btn qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span lang="zh">自己装到 OpenWrt 路由器</span><span lang="en">Install on your OpenWrt router</span></a>
+<div class="qrc"><img src="assets/mp-qr-site.svg?v=40622f9b" alt="小程序码"><div><b><span lang="zh">微信扫码，先模拟体验</span><span lang="en">Scan with WeChat to try the demo</span></b><small><span lang="zh">没有路由器也能看完整界面</span><span lang="en">No router needed</span></small></div></div>
       </div>
     </div>
       <p class="dcap"><span lang="zh">没有路由器也能在小程序里模拟体验完整界面；右边的手机也可以直接点一点。</span><span lang="en">No router needed to try the full app in demo mode — or tap around the phone on the right.</span></p>
@@ -787,7 +834,7 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
     </div>
     <div class="cards">
       <div class="card"><div class="ic"><img src="assets/intro-shield.svg" data-dark="assets/intro-shield-dark.svg" alt=""></div><h4><span lang="zh">不看上网内容</span><span lang="en">No snooping</span></h4><p><span lang="zh">只管网速和时长，不看孩子上网的内容。</span><span lang="en">Only speed and time are managed — never what your kids are looking at.</span></p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand)"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h4><span lang="zh">在家操作直连路由器</span><span lang="en">At home, straight to the router</span></h4><p><span lang="zh">在家时手机直接和路由器通信，管理操作不经过云端</span><span lang="en">At home your phone talks to the router directly — management actions skip the cloud</span></p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand)"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h4><span lang="zh">在家管理不经过云端</span><span lang="en">At home, straight to the router</span></h4><p><span lang="zh">在家时手机直接和路由器通信，管理操作不经过云端</span><span lang="en">At home your phone talks to the router directly — management actions skip the cloud</span></p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brand)"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div><h4><span lang="zh">程序开源可查</span><span lang="en">Open for inspection</span></h4><p><span lang="zh">路由器上的程序全部开源，懂技术的人都能检查它做了什么。</span><span lang="en">The router software is fully open source — anyone can check what it does.</span></p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--brand)"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1 0 8.5z"/><path d="M4 4l16 16"/></svg></div><h4><span lang="zh">WiFi 密码不上云</span><span lang="en">WiFi passwords stay off the cloud</span></h4><p><span lang="zh">家长和孩子的 WiFi 密码只存在家里的路由器和你们自己的设备上</span><span lang="en">Parents' and kids' WiFi passwords stay on your home router and your own devices</span></p></div>
     </div>
@@ -812,44 +859,39 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
   </div>
 </section>
 
-<!-- 关于费用（用户 11-18）：现在免费使用；成本只列项目不写金额；不写「一直 / 完全 / 永远免费」；和小程序「关于费用」页（miniapp lib/fees.js）同一口径 -->
+<!-- 关于费用（DSN 340，用户 12-05 定稿）：在家管理一直免费、远程管理先用后付（ADR-62）；积分只出现在「积分怎么来（规划中）」卡里；不写钱数和生效日期 -->
 <section id="fee" class="alt">
   <div class="wrap">
     <div class="center">
       <div class="kicker"><span lang="zh">关于费用</span><span lang="en">About costs</span></div>
-      <h2><span lang="zh">现在免费使用</span><span lang="en">Free to use for now</span></h2>
-      <p class="sub"><span lang="zh">在家管理、远程管理都不收费。下面把账摊开讲。</span><span lang="en">Home and remote management are both free. Here's how the costs work.</span></p>
+      <h2><span lang="zh">在家管理一直免费</span><span lang="en">Home management stays free</span></h2>
+      <p class="sub"><span lang="zh">远程管理先用后付：可以先用 12 个月，用过的月份以后再结清。</span><span lang="en">Remote management is use-first, settle-later: use it for up to 12 months, then settle the months you've used later.</span></p>
     </div>
     <div class="fz">
       <div class="fz-free">
-        <div class="fz-l">
-          <div class="fz-tag"><span lang="zh">现在，让更多的家长与孩子体验到价值</span><span lang="en">Right now — so more parents and kids can see the value</span></div>
-          <div class="fz-big"><span lang="zh">全部功能，免费用</span><span lang="en">Every feature, free</span></div>
-          <p class="fz-sub"><span lang="zh">在家连上家长 WiFi 直接管；出门在外打开小程序，远程照样管。<br>爸爸妈妈、爷爷奶奶、外公外婆一起管，全家共用。</span><span lang="en">At home, manage on the parents' WiFi; away, open the mini program and manage remotely. Parents and grandparents on both sides can all join and share it.</span></p>
-          <div class="fz-ok"><span>✓ <span lang="zh">没有隐藏收费</span><span lang="en">No hidden charges</span></span><span>✓ <span lang="zh">不会自动扣费</span><span lang="en">Never auto-charged</span></span><span>✓ <span lang="zh">全家一起用</span><span lang="en">The whole family</span></span></div>
-        </div>
         <div class="fz-two">
-          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 13a8.5 8.5 0 0 1 11.6 0"/><path d="M9.3 16.4a4 4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1" fill="currentColor"/></svg></i><b><span lang="zh">在家管理</span><span lang="en">At home</span></b><em><span lang="zh">免费</span><span lang="en">Free</span></em></div><p><span lang="zh">在家直连「一点守护」路由器家长 WiFi，小程序操作所有管理功能</span><span lang="en">On the Doti router's parents' WiFi, use every feature in the mini program</span></p></div>
-          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="15" width="3" height="5" rx="1"/><rect x="7" y="11.5" width="3" height="8.5" rx="1"/><rect x="11.5" y="8" width="3" height="12" rx="1"/><rect x="16" y="4.5" width="3" height="15.5" rx="1"/></svg></i><b><span lang="zh">远程管理</span><span lang="en">Remote</span></b><em><span lang="zh">免费</span><span lang="en">Free</span></em></div><p><span lang="zh">办公室或手机 4G/5G 等任何网络下，可远程实时进行路由器管理和统计分析</span><span lang="en">From the office, on 4G/5G or any network: manage the router and see stats in real time</span></p></div>
+          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 13a8.5 8.5 0 0 1 11.6 0"/><path d="M9.3 16.4a4 4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1" fill="currentColor"/></svg></i><b><span lang="zh">在家管理</span><span lang="en">At home</span></b><em><span lang="zh">一直免费，以后也不会改成收费</span><span lang="en">Free, and will stay free</span></em></div><p><span lang="zh">连着「一点守护」路由器家长 WiFi，小程序操作所有管理功能</span><span lang="en">On your Doti router's parent WiFi, every feature in the mini program</span></p></div>
+          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="15" width="3" height="5" rx="1"/><rect x="7" y="11.5" width="3" height="8.5" rx="1"/><rect x="11.5" y="8" width="3" height="12" rx="1"/><rect x="16" y="4.5" width="3" height="15.5" rx="1"/></svg></i><b><span lang="zh">远程管理</span><span lang="en">Remote</span></b><em><span lang="zh">先自由用 12 个月，以后再结清</span><span lang="en">Use 12 months first, settle later</span></em></div><p><span lang="zh">家长人在办公室或外面也能对「一点守护」路由器进行实时管理操作</span><span lang="en">Manage your Doti router in real time from the office or anywhere</span></p></div>
         </div>
+        <div class="fz-bar">
+          <div class="bt"><span lang="zh">举个例子：绑定后用了 3 个月</span><span lang="en">Example: 3 months after binding</span></div>
+          <div class="nm"><span class="l"><span lang="zh">在家管理</span><span lang="en">At home</span></span><span class="r"><span lang="zh">远程管理</span><span lang="en">Remote</span></span></div>
+          <div class="row"><span class="home"></span><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m d"></i><i class="m d"></i><i class="m d"></i></div>
+          <div class="sb"><span class="l"><span lang="zh">一直免费</span><span lang="en">Always free</span></span><span class="r"><b class="g"><span lang="zh">还能先用 9 个月</span><span lang="en">9 months left to use</span></b><b class="d"><span lang="zh">用过的 3 个月，以后再结清</span><span lang="en">3 used months, settle later</span></b></span></div>
+          <div class="ft"><span lang="zh">12 个月都用完：只暂停远程，在家照常，不算欠费</span><span lang="en">All 12 used: only remote pauses — never "overdue"</span></div>
+        </div>
+        <div class="fz-ok"><span>✓ <span lang="zh">不会自动扣费</span><span lang="en">Never auto-charged</span></span><span>✓ <span lang="zh">不结清也不断网</span><span lang="en">No cut-off if you don't settle</span></span><span>✓ <span lang="zh">全家一起用</span><span lang="en">The whole family</span></span></div>
       </div>
       <div class="fz-cards">
         <div class="card fz-c">
-          <div class="fz-hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h4><span lang="zh">成本在哪</span><span lang="en">Where the costs are</span></h4></div>
-          <p><span lang="zh">在家管理少量调用云端服务，远程管理则需要路由器一直连接云端服务，实现小程序操作的远程指令快速下发到家里路由器执行：</span><span lang="en">Home management makes only light use of the cloud; remote management keeps the router connected to the cloud so commands from the mini program reach your router quickly:</span></p>
-          <div class="fz-chips"><span><span lang="zh">云服务器</span><span lang="en">Servers</span></span><span><span lang="zh">带宽</span><span lang="en">Bandwidth</span></span><span><span lang="zh">域名</span><span lang="en">Domains</span></span><span><span lang="zh">小程序认证</span><span lang="en">Mini-program verification</span></span><span>AI Coding</span><span><span lang="zh">开发和维护的时间</span><span lang="en">Time to build &amp; maintain</span></span></div>
-          <div class="fz-stat"><b>2000</b><span><span lang="zh">个左右：测算现有云服务器大约能支持的家庭数量</span><span lang="en">or so — the number of families our current cloud server can support (load-test estimate)</span></span></div>
-        </div>
-        <div class="card fz-c">
-          <div class="fz-hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6 1 .6 1.6V16h6v-.6c0-.6.2-1.2.6-1.6A6 6 0 0 0 12 3z"/></svg></div><h4><span lang="zh">以后的打算</span><span lang="en">Ideas for later</span></h4></div>
-          <p><span lang="zh">用的家庭多了，成本会跟着涨。未来我们可能会考虑更多办法：</span><span lang="en">As more families join, costs grow. Down the road we may consider more options:</span></p>
+          <div class="fz-hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6 1 .6 1.6V16h6v-.6c0-.6.2-1.2.6-1.6A6 6 0 0 0 12 3z"/></svg></div><h4><span lang="zh">积分怎么来<small class="plan">（规划中）</small></span><span lang="en">How to earn points<small class="plan"> (planned)</small></span></h4></div>
+          <p><span lang="zh">以后结清主要用积分，积分不够时才补差价。积分可以这样挣：</span><span lang="en">Settling will mostly use points; you only top up the difference. Earn points by:</span></p>
           <ul class="fz-li">
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></i><div><b><span lang="zh">运营模式细分</span><span lang="en">Split the model</span></b><small><span lang="zh">在家管理继续免费，远程管理会员分摊成本</span><span lang="en">Home management stays free; remote members share the cost</span></small></div></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M15 13V8M9.5 6.5a7 7 0 0 1 11 0"/></svg></i><div><b><span lang="zh">预装路由器服务</span><span lang="en">Pre-installed routers</span></b><small><span lang="zh">接上就可以，<br>不会自己刷机家长也能轻松用起来</span><span lang="en">Plug in and go — no flashing</span></small></div></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l4.5 2.5-4.5 2.5z" fill="currentColor"/></svg></i><div><b><span lang="zh">看视频攒点数</span><span lang="en">Watch a video, earn points</span></b><small><span lang="zh">家长自愿打开，点数抵服务时长；<br>孩子端不放广告</span><span lang="en">Opt-in for parents, points pay for service time; never any ads for kids</span></small></div></li>
-            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><b><span lang="zh">公益赞助支持</span><span lang="en">Public-interest sponsorship</span></b><small><span lang="zh">关爱儿童青少年，<br>政府机构或企业单位赞助支持</span><span lang="en">Support from government bodies or companies that care for children and teens</span></small></div></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><b><span lang="zh">邀请新家庭</span><span lang="en">Invite a new family</span></b><small><span lang="zh">介绍朋友家用上一点守护，两家都能得积分</span><span lang="en">Both families earn points when a friend starts using Doti</span></small></div></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></i><div><b><span lang="zh">孩子打卡</span><span lang="en">Kid check-ins</span></b><small><span lang="zh">孩子阅读打卡，养成好习惯还能挣积分</span><span lang="en">Kids log their reading — building a good habit while earning points</span></small></div></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><div><b><span lang="zh">写写使用感受</span><span lang="en">Write about your experience</span></b><small><span lang="zh">好用不好用都可以说，发在论坛或社交平台就能得积分</span><span lang="en">Good or bad, just say it — post on a forum or social media to earn points</span></small></div></li>
+            <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg></i><div><b><span lang="zh">看看推荐视频</span><span lang="en">Watch a short video</span></b><small><span lang="zh">家长想看时点开，不会自动弹出，孩子端没有广告</span><span lang="en">Only when you choose to — never auto-played, and no ads on the kids’ side</span></small></div></li>
           </ul>
-          <div class="fz-stat"><b>3</b><span><span lang="zh">个月：这些现在都还没开、也还没定；如有收费调整，至少提前这么久在小程序里通知</span><span lang="en">months — none of this is live or decided; if pricing changes, we'll give at least this much notice in the mini program</span></span></div>
         </div>
       </div>
     </div>
@@ -857,6 +899,7 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
 </section>
 
 <!-- 界面一览（电脑端才显示，手机上看不清四张并排） -->
+
 <section id="shots">
   <div class="wrap">
     <div class="center">
@@ -865,9 +908,9 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
     </div>
     <div class="shots">
       <figure><figcaption><span lang="zh">家长端</span><span lang="en">Parent side</span><small lang="zh">状态 · 孩子网络的规则 · 今天的上网记录 · 远程历史统计</small><small lang="en">Status · a kid network's rules · today's usage · remote usage history</small><em class="shots-note"><span lang="zh">截图来自作者家中正在使用路由器</span><span lang="en">From the router in use at the author's home</span></em></figcaption>
-        <a href="assets/shots/parent@2x.jpg?v=ca23e871" data-zoom><img src="assets/shots/parent.jpg?v=21c9a5b4" srcset="assets/shots/parent.jpg?v=21c9a5b4 1x, assets/shots/parent@2x.jpg?v=ca23e871 2x" width="1600" height="848" loading="lazy" decoding="async" alt="家长端界面：状态、规则、上网记录、远程统计"></a></figure>
+        <a href="assets/shots/parent@2x.png?v=5148827d" data-zoom><img src="assets/shots/parent.png?v=96c5ff95" srcset="assets/shots/parent.png?v=96c5ff95 1x, assets/shots/parent@2x.png?v=5148827d 2x" width="1600" height="852" loading="lazy" decoding="async" alt="家长端界面：状态、规则、上网记录、远程统计"></a></figure>
       <figure id="shots-kid"><figcaption><span lang="zh">孩子端</span><span lang="en">Kid side</span><small lang="zh">加入 · 网络开放中 · 网络休息中 · 找家长要时间</small><small lang="en">Joining · network open · network resting · asking a parent for time</small></figcaption>
-        <a href="assets/shots/kid@2x.jpg?v=7970378a" data-zoom><img src="assets/shots/kid.jpg?v=0a690597" srcset="assets/shots/kid.jpg?v=0a690597 1x, assets/shots/kid@2x.jpg?v=7970378a 2x" width="1600" height="848" loading="lazy" decoding="async" alt="孩子端界面：加入、开放中、休息中、找家长要时间"></a></figure>
+        <a href="assets/shots/kid@2x.png?v=6f64741f" data-zoom><img src="assets/shots/kid.png?v=4e739119" srcset="assets/shots/kid.png?v=4e739119 1x, assets/shots/kid@2x.png?v=6f64741f 2x" width="1600" height="852" loading="lazy" decoding="async" alt="孩子端界面：加入、开放中、休息中、找家长要时间"></a></figure>
     </div>
   </div>
 </section>
@@ -883,10 +926,10 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
       <img class="m" src="assets/logo.svg" alt="">
       <h2><span lang="zh"><span class="nw">「时间到了」，</span><span class="nw">交给「一点守护」路由器来说</span><br><span class="nw">家长不用再当「坏人」</span></span><span lang="en">Let the router say “time's up” —<br>so you don't have to be the bad guy</span></h2>
       <p class="sub" style="margin:0 auto"><span lang="zh">约法三章，少了讨价还价，少了催促抱怨，守时慢慢成了习惯。</span><span lang="en">Fewer negotiations, less nagging — and keeping to time slowly becomes a habit.</span></p>
-      <div class="search"><img src="assets/intro-wechat.svg" alt=""><span lang="zh">打开微信，搜索小程序「一点守护」</span><span lang="en">Open WeChat and search for the mini program “一点守护”</span></div>
+<div class="ob"><div class="qrbig"><img src="assets/mp-qr-site.svg?v=40622f9b" alt="小程序码"></div><div class="t"><div class="h"><span lang="zh">微信扫一扫，打开「一点守护」</span><span lang="en">Scan with WeChat to open “一点守护”</span></div><div class="s"><span lang="zh">先在小程序里模拟体验，再决定装不装</span><span lang="en">Try the demo first, then decide</span></div><div class="sw"><div class="search"><img src="assets/intro-wechat.svg" alt=""><span lang="zh">打开微信，搜索小程序「一点守护」</span><span lang="en">Open WeChat and search for the mini program “一点守护”</span></div></div></div></div>
       <p class="sub" style="margin:8px auto 0"><span lang="zh">没有路由器也能先在小程序里模拟体验；想要预装好的路由器，在小程序里问客服。</span><span lang="en">No router yet? Try the demo in the mini program, or ask us there about a pre-installed router.</span></p>
       <div class="ctas">
-        <a class="btn qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span lang="zh">快速开始 · 自己安装</span><span lang="en">Quick Start · Install it yourself</span></a>
+        <a class="btn qs" href="quick-start.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 5 5M17 13l2-8"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01"/></svg><span lang="zh">快速开始 · 自己安装</span><span lang="en">Quick Start · Install it yourself</span></a>
       </div>
     </div>
   </div>
@@ -953,7 +996,7 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
   window.addEventListener('resize', spy); spy()
 })();
 </script>
-<script src="assets/demo-core.js?v=bbd0ff66"></script>
+<script src="assets/demo-core.js?v=cc212afc"></script>
 <script src="assets/demo-phone.js?v=30e917fe"></script>
 <script>
 // 界面一览点开放大；点任意处或 Esc 关掉
