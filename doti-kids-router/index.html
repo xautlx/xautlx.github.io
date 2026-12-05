@@ -547,12 +547,12 @@ html[data-lang="en"] .hgrid .facts b{font-size:19px;white-space:nowrap}
 /* 界面一览（真机截图拼图，scripts/build-oss-screenshots.py 生成）：只在电脑端显示；图片滚到附近才加载，高分屏自动用 @2x，点开放大用 @2x */
 .shots{display:flex;flex-direction:column;gap:48px;margin-top:18px}
 /* 两张拼图各占一屏（11-20）：家长端连同标题一屏放下，孩子端单独一屏（区块切换会在这里停一下）；按屏幕高度等比缩小、居中；点开仍看大图 */
-.shots figure{margin:0 auto;width:100%;max-width:calc((100vh - 240px) * 1600 / 848)}
+.shots figure{margin:0 auto;width:100%;max-width:calc((100vh - 280px) * 2400 / 1463)}
 .shots-note{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--t3);opacity:.7;white-space:nowrap}
 #shots-kid{scroll-margin-top:24px}
 .shots figcaption{display:flex;align-items:baseline;gap:10px;margin:0 4px 8px;font-weight:800;font-size:17px;color:var(--t1)}
 .shots figcaption small{font-weight:500;font-size:15px;color:var(--t3)}
-.shots a{display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);cursor:zoom-in;background:#f1eeff;aspect-ratio:1600/848}
+.shots a{display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);cursor:zoom-in;background:#f1eeff;aspect-ratio:2400/1463}
 .shots img{display:block;width:100%;height:auto}
 /* 区块切换（11-20）：左右两侧半透明箭头，点了跳到上一个 / 下一个区块；键盘 ← ↑ / → ↓ 也能切；触屏小屏不显示箭头 */
 .secnav{position:fixed;top:50%;z-index:30;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--brand);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.38;box-shadow:var(--shadow);transition:opacity .2s,transform .2s}
@@ -925,9 +925,9 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
     </div>
     <div class="shots">
       <figure><figcaption><span lang="zh">家长端</span><span lang="en">Parent side</span><small lang="zh">状态 · 孩子网络的规则 · 今天的上网记录 · 远程历史统计</small><small lang="en">Status · a kid network's rules · today's usage · remote usage history</small><em class="shots-note"><span lang="zh">截图来自作者家中正在使用路由器</span><span lang="en">From the router in use at the author's home</span></em></figcaption>
-        <a href="assets/shots/parent@2x.png?v=5148827d" data-zoom><img src="assets/shots/parent.png?v=96c5ff95" srcset="assets/shots/parent.png?v=96c5ff95 1x, assets/shots/parent@2x.png?v=5148827d 2x" width="1600" height="852" loading="lazy" decoding="async" alt="家长端界面：状态、规则、上网记录、远程统计"></a></figure>
+        <a href="assets/shots/parent@2x.png?v=3080a5c6" data-zoom><img src="assets/shots/parent.png?v=7981af7b" srcset="assets/shots/parent.png?v=7981af7b 1x, assets/shots/parent@2x.png?v=3080a5c6 2x" width="1200" height="732" loading="lazy" decoding="async" alt="家长端界面：状态、规则、上网记录、远程统计"></a></figure>
       <figure id="shots-kid"><figcaption><span lang="zh">孩子端</span><span lang="en">Kid side</span><small lang="zh">加入 · 网络开放中 · 网络休息中 · 找家长要时间</small><small lang="en">Joining · network open · network resting · asking a parent for time</small></figcaption>
-        <a href="assets/shots/kid@2x.png?v=6f64741f" data-zoom><img src="assets/shots/kid.png?v=4e739119" srcset="assets/shots/kid.png?v=4e739119 1x, assets/shots/kid@2x.png?v=6f64741f 2x" width="1600" height="852" loading="lazy" decoding="async" alt="孩子端界面：加入、开放中、休息中、找家长要时间"></a></figure>
+        <a href="assets/shots/kid@2x.png?v=462542b1" data-zoom><img src="assets/shots/kid.png?v=7f1e7a95" srcset="assets/shots/kid.png?v=7f1e7a95 1x, assets/shots/kid@2x.png?v=462542b1 2x" width="1200" height="732" loading="lazy" decoding="async" alt="孩子端界面：加入、开放中、休息中、找家长要时间"></a></figure>
     </div>
   </div>
 </section>
