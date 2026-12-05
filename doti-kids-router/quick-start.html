@@ -127,6 +127,14 @@ html[data-lang="zh"] [lang="en"],html[data-lang="en"] [lang="zh"]{display:none!i
 .links a.qs svg{width:15px;height:15px}
 .links a.qs.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+/* 顶栏（12-05 用户）：菜单紧跟 logo 左对齐，「小程序」起的按钮组靠右；收紧间距，内容不超出顶栏宽度 */
+.nav .wrap{gap:12px}.links{gap:14px;margin-left:0;font-size:14.5px}.tools{gap:8px}.tools .tbtn{padding:0 9px}
+html[data-lang="en"] .links{gap:12px}   /* 英文菜单词长，再收一点才不越过右边线 */
+.mpbtn{position:relative}.tools .mpbtn{width:36px;padding:0}
+.mpop{position:absolute;right:0;top:46px;width:200px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-lg);text-align:center;font-size:13px;color:var(--t2);display:none;z-index:30}
+.mpop img{width:160px;height:160px;display:block;margin:0 auto 6px}
+.mpbtn.open .mpop,.mpbtn:hover .mpop{display:block}
+@media (max-width:1080px){.mpbtn{display:none}}   /* 导航按钮：再窄导航就挤了 */
 .tbtn{height:36px;min-width:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--t2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .tbtn:hover{border-color:var(--brand);color:var(--brand)}
 .tbtn svg{width:18px;height:18px}
@@ -297,6 +305,7 @@ var _hmt = _hmt || [];
       <a class="qs on" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13 5 5M17 13l2-8"/><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01"/></svg><span lang="zh">快速开始</span><span lang="en">Quick Start</span></a>
     </nav>
     <div class="tools">
+      <span class="tbtn mpbtn" title="小程序二维码" aria-label="小程序二维码"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v7h-7"/></svg><span class="mpop"><img src="assets/mp-qr-site.svg?v=40622f9b" alt=""><span lang="zh">微信扫一扫，打开小程序</span><span lang="en">Scan with WeChat</span></span></span>
       <button class="tbtn" id="lang" type="button" aria-label="Language"><span lang="zh">EN</span><span lang="en">中文</span></button>
       <button class="tbtn" id="theme" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="themeIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <a class="tbtn gh" href="https://github.com/xautlx/doti-kids-router" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="tbtn gt" lang="zh" href="https://gitee.com/xautlx/doti-kids-router" target="_blank" rel="noopener" title="gitee（国内镜像）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg><span class="gtt">gitee</span></a>

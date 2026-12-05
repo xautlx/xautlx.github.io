@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-<path d="M151.33 65.01 A95 95 0 0 1 244.99 158.67" fill="none" stroke="#8A2BE2" stroke-width="20"/>
-<path d="M244.99 161.33 A95 95 0 0 1 55.01 161.33" fill="none" stroke="#FFE680" stroke-width="20"/>
-<path d="M55.01 158.67 A95 95 0 0 1 148.67 65.01" fill="none" stroke="#8A2BE2" stroke-width="20" stroke-dasharray="7 5"/>
+<path d="M198.64 78.40 A95 95 0 0 1 232.93 206.35" fill="none" stroke="#8A2BE2" stroke-width="20"/>
+<path d="M231.60 208.64 A95 95 0 0 1 68.40 208.64" fill="none" stroke="#FFE680" stroke-width="20"/>
+<path d="M67.07 206.35 A95 95 0 0 1 55.26 153.04" fill="none" stroke="#8A2BE2" stroke-width="20"/>
+<path d="M55.49 150.40 A95 95 0 0 1 67.07 113.65" fill="none" stroke="#FFE680" stroke-width="20"/>
+<path d="M68.40 111.36 A95 95 0 0 1 196.35 77.07" fill="none" stroke="#8A2BE2" stroke-width="20" stroke-dasharray="7 5"/>
 </svg>
