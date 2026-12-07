@@ -125,7 +125,10 @@ html[data-lang="zh"] [lang="en"],html[data-lang="en"] [lang="zh"]{display:none!i
 .links a:hover{color:var(--brand)}
 .links a.qs{display:inline-flex;align-items:center;gap:4px;color:var(--brand);font-weight:700}
 .links a.qs svg{width:15px;height:15px}
-.links a.qs.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:3px;border-radius:2px;background:var(--brand);transform:scaleX(0);transition:transform .25s}
+.links a.on{color:var(--brand);font-weight:700}
+.links a.on::after{transform:scaleX(1)}
 .tools{margin-left:auto;display:flex;align-items:center;gap:10px}
 /* 顶栏（12-05 用户）：菜单紧跟 logo 左对齐，「小程序」起的按钮组靠右；收紧间距，内容不超出顶栏宽度 */
 .nav .wrap{gap:12px}.links{gap:14px;margin-left:0;font-size:14.5px}.tools{gap:8px}.tools .tbtn{padding:0 9px}
@@ -274,6 +277,7 @@ html.inwx .gcard .gt2 .wx{display:inline}
 .mpq .mt{font-size:12px;color:rgba(255,255,255,.88);margin-top:6px;line-height:1.5}
 .mpbox .wx{margin-top:0}
 .gq-ask{display:inline-block;margin-top:6px;font-weight:600}
+.step .gcard{text-align:left;margin-top:18px}   /* 「遇到问题？」里再放一张，文字和上方那张一样左对齐 */
 @media (max-width:640px){.gcard{flex-direction:column;align-items:flex-start}.gcard .qbox{align-self:center}}
 </style>
 <!-- 百度统计 -->
@@ -459,7 +463,15 @@ var _hmt = _hmt || [];
 
       <section class="step done">
         <h2><span lang="zh">遇到问题？</span><span lang="en">Need help?</span></h2>
-        <p><span lang="zh">安装遇到问题，<a href="#group">扫页面上方的二维码进用户群</a>在群里问；也可以在小程序「一点守护」里点「联系客服」，或者到开源仓库提问。</span><span lang="en">Tap “Contact us” in the 一点守护 mini program, or open an issue in the repository. If it won’t install or you’d rather not bother, ask us whether a pre-installed router or installation service is currently available.</span></p>
+        <p><span lang="zh">安装遇到问题，扫下面的二维码进用户群在群里问；也可以在小程序「一点守护」里点「联系客服」，或者到开源仓库提问。</span><span lang="en">Tap “Contact us” in the 一点守护 mini program, or open an issue in the repository. If it won’t install or you’d rather not bother, ask us whether a pre-installed router or installation service is currently available.</span></p>
+        <div class="gcard" id="group-help" lang="zh">
+          <div>
+            <div class="gtag">遇到问题 · 加用户群</div>
+            <div class="gt1">安装过程中遇到任何问题，随时微信扫码加入一点守护用户交流群，在群里问</div>
+            <div class="gt2"><span class="wx">长按识别二维码 · </span>二维码每周更新；扫不进时在小程序「一点守护」里联系客服</div>
+          </div>
+          <div class="qbox off">二维码加载中…</div>
+        </div>
         <div class="helps">
           <a class="btn" href="https://gitee.com/xautlx/doti-kids-router" target="_blank" rel="noopener">gitee</a>
           <a class="btn" href="https://github.com/xautlx/doti-kids-router" target="_blank" rel="noopener">GitHub</a>
@@ -582,16 +594,16 @@ var _hmt = _hmt || [];
 })();
 // 用户群码（DSN 350）：和首页 #group 同一做法——只从站内 group.json 取群链接、本地画码；群满了或过了 expires 改成提示联系客服
 (function(){
-  var box=document.getElementById('gq');if(!box)return;
+  var boxes=[].slice.call(document.querySelectorAll('.gcard .qbox'));if(!boxes.length)return;   // 页面上方和「遇到问题？」里各一张，同一个码
   if(/MicroMessenger/i.test(navigator.userAgent))document.documentElement.classList.add('inwx');   // 在微信里打开：提示长按识别
-  function off(t){box.className='qbox off';box.textContent=t}
+  function off(t){boxes.forEach(function(b){b.className='qbox off';b.textContent=t})}
   var d=new Date(),day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
   fetch('group.json?d='+day,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(g){
     if(!g||typeof g.url!=='string'||!/^https:\/\/weixin\.qq\.com\/g\//.test(g.url))return off('暂时看不到二维码，请在小程序里联系客服');
     if(g.full)return off('群已经满了，请在小程序里联系客服拉你进群');
     if(g.expires&&day>g.expires)return off('二维码正在更新，请稍后再来，或在小程序里联系客服');
     var q=qrcode(0,'M');q.addData(g.url);q.make();
-    box.className='qbox';box.innerHTML=q.createSvgTag({cellSize:4,margin:2})+'<div class="q-t">微信扫码进群</div>';
+    var h=q.createSvgTag({cellSize:4,margin:2})+'<div class="q-t">微信扫码进群</div>';boxes.forEach(function(b){b.className='qbox';b.innerHTML=h});
   }).catch(function(){off('暂时看不到二维码，请在小程序里联系客服')});
 })();
 </script>

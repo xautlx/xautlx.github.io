@@ -893,19 +893,19 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
     <div class="center">
       <div class="kicker"><span lang="zh">关于费用</span><span lang="en">About costs</span></div>
       <h2><span lang="zh">在家管理一直免费</span><span lang="en">Home management stays free</span></h2>
-      <p class="sub"><span lang="zh">远程管理先用后付：可以先用 12 个月，用过的月份以后再结清。</span><span lang="en">Remote management is use-first, settle-later: use it for up to 12 months, then settle the months you've used later.</span></p>
+      <p class="sub"><span lang="zh">远程管理先用后付：可以先用 12 个月，用过的月份随时用积分结清。</span><span lang="en">Remote management is use-first, settle-later: use it for up to 12 months, and settle the months you've used with points anytime.</span></p>
     </div>
     <div class="fz">
       <div class="fz-free">
         <div class="fz-two">
           <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5a13 13 0 0 1 18 0"/><path d="M6.2 13a8.5 8.5 0 0 1 11.6 0"/><path d="M9.3 16.4a4 4 0 0 1 5.4 0"/><circle cx="12" cy="19.6" r="1" fill="currentColor"/></svg></i><b><span lang="zh">在家管理</span><span lang="en">At home</span></b><em><span lang="zh">一直免费，以后也不会改成收费</span><span lang="en">Free, and will stay free</span></em></div><p><span lang="zh">连着「一点守护」路由器家长 WiFi，小程序操作所有管理功能</span><span lang="en">On your Doti router's parent WiFi, every feature in the mini program</span></p></div>
-          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="15" width="3" height="5" rx="1"/><rect x="7" y="11.5" width="3" height="8.5" rx="1"/><rect x="11.5" y="8" width="3" height="12" rx="1"/><rect x="16" y="4.5" width="3" height="15.5" rx="1"/></svg></i><b><span lang="zh">远程管理</span><span lang="en">Remote</span></b><em><span lang="zh">先自由用 12 个月，以后再结清</span><span lang="en">Use 12 months first, settle later</span></em></div><p><span lang="zh">家长人在办公室或外面也能对「一点守护」路由器进行实时管理操作</span><span lang="en">Manage your Doti router in real time from the office or anywhere</span></p></div>
+          <div><div class="fz-h"><i><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="15" width="3" height="5" rx="1"/><rect x="7" y="11.5" width="3" height="8.5" rx="1"/><rect x="11.5" y="8" width="3" height="12" rx="1"/><rect x="16" y="4.5" width="3" height="15.5" rx="1"/></svg></i><b><span lang="zh">远程管理</span><span lang="en">Remote</span></b><em><span lang="zh">先自由用 12 个月，随时用积分结清</span><span lang="en">Use 12 months first, settle with points anytime</span></em></div><p><span lang="zh">家长人在办公室或外面也能对「一点守护」路由器进行实时管理操作</span><span lang="en">Manage your Doti router in real time from the office or anywhere</span></p></div>
         </div>
         <div class="fz-bar">
           <div class="bt"><span lang="zh">举个例子：绑定后用了 3 个月</span><span lang="en">Example: 3 months after binding</span></div>
           <div class="nm"><span class="l"><span lang="zh">在家管理</span><span lang="en">At home</span></span><span class="r"><span lang="zh">远程管理</span><span lang="en">Remote</span></span></div>
           <div class="row"><span class="home"></span><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m d"></i><i class="m d"></i><i class="m d"></i></div>
-          <div class="sb"><span class="l"><span lang="zh">一直免费</span><span lang="en">Always free</span></span><span class="r"><b class="g"><span lang="zh">还能先用 9 个月</span><span lang="en">9 months left to use</span></b><b class="d"><span lang="zh">用过的 3 个月，以后再结清</span><span lang="en">3 used months, settle later</span></b></span></div>
+          <div class="sb"><span class="l"><span lang="zh">一直免费</span><span lang="en">Always free</span></span><span class="r"><b class="g"><span lang="zh">还能先用 9 个月</span><span lang="en">9 months left to use</span></b><b class="d"><span lang="zh">用过的 3 个月，随时用积分结清</span><span lang="en">3 used months, settle with points anytime</span></b></span></div>
           <div class="fbot"><div class="ft"><span lang="zh">12 个月都用完：只暂停远程，在家照常，不算欠费</span><span lang="en">All 12 used: only remote pauses — never "overdue"</span></div><div class="fz-ok"><span>✓ <span lang="zh">不会自动扣费</span><span lang="en">Never auto-charged</span></span><span>✓ <span lang="zh">不结清也不断网</span><span lang="en">No cut-off if you don't settle</span></span><span>✓ <span lang="zh">全家一起用</span><span lang="en">The whole family</span></span></div></div>
         </div>
       </div>
@@ -1077,7 +1077,15 @@ b.addEventListener('click',function(){b.classList.remove('on')});document.addEve
   }
   function go(d){
     var bs=vis(),i=Math.max(0,Math.min(bs.length-1,cur()+d)),el=bs[i];
-    if(i===0)window.scrollTo({top:0,behavior:'smooth'});else el.scrollIntoView({behavior:'smooth',block:'start'});
+    if(i===0){window.scrollTo({top:0,behavior:'smooth'});return}
+    // 最后一页（结尾）：整块在导航栏下面的可视区里上下居中，不顶到上面留一大片空、下面又显示不全
+    if(i===bs.length-1){
+      var nav=document.querySelector('.nav'),nh=nav?nav.getBoundingClientRect().height:0,r=(el.querySelector('.box')||el).getBoundingClientRect(),
+          max=document.documentElement.scrollHeight-window.innerHeight,
+          y=window.scrollY+r.top-nh-Math.max(0,(window.innerHeight-nh-r.height)/2);
+      window.scrollTo({top:Math.max(0,Math.min(max,y)),behavior:'smooth'});return;
+    }
+    el.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function upd(){var bs=vis(),i=cur();if(prev)prev.disabled=i<=0;if(next)next.disabled=i>=bs.length-1}
   if(prev)prev.addEventListener('click',function(){go(-1)});
