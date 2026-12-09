@@ -196,6 +196,8 @@ h1{margin:8px 0 12px;font-size:44px;line-height:1.25;font-weight:850;letter-spac
 .tips li{margin:6px 0}
 .faq dt{margin-top:18px;font-weight:700;color:var(--t1)}
 .faq dd{margin:6px 0 0;color:var(--t2)}
+.arch{display:block;margin:16px 0 4px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.arch img{display:block;width:100%;height:auto}
 .note{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--brand-soft);color:var(--t2);font-size:15px}
 .note.warn{background:color-mix(in srgb,var(--spark) 26%,var(--card))}
 .note .ic{flex:none;font-style:normal}
@@ -342,6 +344,7 @@ var _hmt = _hmt || [];
 
   <div class="body">
     <nav class="toc" aria-label="Steps">
+      <a href="#how"><b>·</b><span lang="zh">先看怎么工作</span><span lang="en">How it works</span></a>
       <a href="#s1"><b>1</b><span lang="zh">确认路由器系统</span><span lang="en">Check the system</span></a>
       <a href="#s2"><b>2</b><span lang="zh">接好、登录路由器</span><span lang="en">Connect &amp; log in</span></a>
       <a href="#s3"><b>3</b><span lang="zh">一条命令安装</span><span lang="en">Install</span></a>
@@ -350,10 +353,19 @@ var _hmt = _hmt || [];
     </nav>
 
     <div class="steps">
+      <section class="step" id="how">
+        <h2><span class="n">·</span><span lang="zh">先看一眼怎么工作</span><span lang="en">How it works</span></h2>
+        <p><span lang="zh">家长手机连「家长 WiFi」管理路由器；每个孩子一个 WiFi，孩子的手机、平板连上就归这个孩子管，孩子的设备上什么都不用装。</span><span lang="en">Parents manage the router over the parent WiFi. Each child gets a WiFi of their own; whatever joins it counts toward that child, and nothing is installed on the child’s devices.</span></p>
+        <a class="arch" href="assets/architecture-zh.png?v=991e70a5" target="_blank" rel="noopener" lang="zh"><img src="assets/architecture-zh.png?v=991e70a5" alt="一点守护整体结构：家长手机经家长 WiFi 在家管理、经云端远程管理；路由器上每个孩子一个 WiFi" loading="lazy" width="1600" height="1100"></a>
+        <a class="arch" href="assets/architecture-en.png?v=db18a6c0" target="_blank" rel="noopener" lang="en"><img src="assets/architecture-en.png?v=db18a6c0" alt="Doti architecture: parents manage the router over the parent WiFi at home or via the cloud when away; one WiFi per child" loading="lazy" width="1600" height="1100"></a>
+        <div class="note"><i class="ic">📶</i><div><span lang="zh"><span class="b">路由器要带无线（WiFi）。</span>家长 WiFi 用来绑定和在家管理，孩子的设备连各自的孩子 WiFi 才管得到。没有无线的软路由、x86 主机、虚拟机能装上，但暂时管不了孩子的设备。把有线网口划给孩子网络（比如用网线接的电视）的支持正在规划中，敬请期待。</span><span lang="en"><span class="b">The router needs WiFi.</span> The parent WiFi is used for pairing and home management, and children’s devices are managed through their own WiFi. Soft routers, x86 boxes and VMs without wireless can install Doti but can’t manage children’s devices yet. Assigning wired LAN ports to a child’s network (e.g. a TV on Ethernet) is planned — stay tuned.</span></div></div>
+      </section>
+
       <section class="step" id="s1">
         <h2><span class="n">1</span><span lang="zh">确认路由器系统</span><span lang="en">Check the router’s system</span></h2>
         <p><span lang="zh">一点守护需要 <span class="b">OpenWrt 22.03 或更新的版本</span>。在路由器管理页 <span class="kbd">状态 → 概览</span> 看「固件版本」，或者 SSH 登录后执行：</span><span lang="en">Doti needs <span class="b">OpenWrt 22.03 or newer</span>. Check “Firmware Version” under <span class="kbd">Status → Overview</span> in the web admin, or run this over SSH:</span></p>
         <div class="copy"><code>cat /etc/openwrt_release</code><button type="button" data-copy="cat /etc/openwrt_release"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+        <p><span lang="zh">另外确认路由器<span class="b">带无线（WiFi）</span>：没有无线的软路由、x86 主机、虚拟机暂时管不了孩子的设备（有线网口的支持正在规划中）。</span><span lang="en">Also make sure the router <span class="b">has WiFi</span>: soft routers, x86 boxes and VMs without wireless can’t manage children’s devices yet (wired-port support is planned).</span></p>
         <details class="fold"><summary><span lang="zh">原装系统不是 OpenWrt？</span><span lang="en">Stock firmware isn’t OpenWrt?</span></summary>
           <div class="branch two">
             <div class="mid"><b lang="zh">? 基于新版 OpenWrt 的第三方或厂商固件</b><b lang="en">? Third-party or vendor firmware built on recent OpenWrt</b><span lang="zh">如 ImmortalWrt 23.05、部分 GL.iNet 原装系统，一般能装，但没逐个测过：可以先按第 2、3 步试，安装报错再刷官方版。</span><span lang="en">e.g. ImmortalWrt 23.05 or some GL.iNet stock firmware — usually fine but not tested model by model: try steps 2 and 3 first, and reflash official OpenWrt only if the install fails.</span></div>
@@ -392,7 +404,7 @@ var _hmt = _hmt || [];
         <div class="pane on" id="pa">
           <p class="p"><span lang="zh">还在刚才的 SSH 里，执行下面这条命令。它会检查系统、自动补装需要的组件、下载最新版对应的安装包（22.03–24.10 用 ipk，25.x 用 apk）、校验后装好，升级程序也会自动补装：</span><span lang="en">In the same SSH session, run this. It checks the system, fetches any missing components, downloads the right package for it (ipk for 22.03–24.10, apk for 25.x), verifies and installs it; the updater installs itself too:</span></p>
           <div class="copy"><code>cd /tmp &amp;&amp; wget -O install.sh https://gitee.com/xautlx/doti-kids-router/raw/main/install.sh &amp;&amp; sh install.sh</code><button type="button" data-copy="cd /tmp &amp;&amp; wget -O install.sh https://gitee.com/xautlx/doti-kids-router/raw/main/install.sh &amp;&amp; sh install.sh"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
-          <div class="note"><i class="ic">⏱️</i><div><span lang="zh">一般半分钟左右装好。如果提示软件源更新失败或缺组件，见常见问题「<a href="#feeds">安装时提示软件源更新失败、缺组件？</a>」。<br><a class="gq-ask" href="#group">装不上？扫码进用户群问 ↑</a></span><span lang="en">It usually takes about half a minute. If it says the feed update failed or a component is missing, see the FAQ “<a href="#feeds">Feed update failed or a component missing?</a>”.</span></div></div>
+          <div class="note"><i class="ic">⏱️</i><div><span lang="zh">一般半分钟左右装好，装好就能去绑定（门铃等可选组件会在后台自动补装，不用等）。如果提示软件源更新失败或缺组件，见常见问题「<a href="#feeds">安装时提示软件源更新失败、缺组件？</a>」。<br><a class="gq-ask" href="#group">装不上？扫码进用户群问 ↑</a></span><span lang="en">It usually takes about half a minute, and you can pair as soon as it finishes (optional components such as the doorbell client are added in the background). If it says the feed update failed or a component is missing, see the FAQ “<a href="#feeds">Feed update failed or a component missing?</a>”.</span></div></div>
         </div>
         <div class="pane" id="pb">
           <p class="p"><span lang="zh">不想用命令行，就用电脑下载 <span class="kbd">doti-kids-router_all.ipk</span>（在下面任一发布页的最新版里），再到路由器管理页上传。<span class="b">只适用于 22.03–24.10</span>：25.x 的管理页只装有官方签名的包，请用上面的命令装。</span><span lang="en">Prefer not to use the command line? Download <span class="kbd">doti-kids-router_all.ipk</span> from the latest release on either page and upload it in the web admin. <span class="b">22.03–24.10 only</span>: on 25.x the web admin only installs officially signed packages, so use the command above.</span></p>
