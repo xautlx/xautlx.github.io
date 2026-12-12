@@ -1,8 +1,8 @@
 {
-  "url": "https://weixin.qq.com/g/AQYAABQIbcsTdSY67YZC-FArSjsqnbojsbXqBAgHn7LA5nlQkLc_EiVP4yM2t6TX",
+  "url": "https://weixin.qq.com/g/AQYAAMhi6q1BgyuptVcyKWu4vcbJRMgX_8mJkw-NGMIxdDzPyZcdvhxXLKcQqDuv",
   "name": "一点守护用户交流群",
-  "updated": "2026-12-05",
-  "expires": "2026-12-12",
+  "updated": "2026-12-12",
+  "expires": "2026-12-19",
   "full": false,
   "note": "群码链接唯一来源。每周换码只改这个文件（decode-qr.swift 从新群码图读出 url），官网、小程序都按 url 现场生成二维码。full=true 表示群满 200 人扫码进不了，入口改成提示联系客服。"
 }
