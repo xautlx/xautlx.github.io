@@ -232,19 +232,23 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2p
 .card .mqtt.on::before{background:var(--accent);border-color:var(--accent)}
 .empty-note{border:1px dashed var(--line2);color:var(--dim);padding:14px;font-size:12.5px;grid-column:1/-1;font-family:var(--mono)}
 .loadmore{margin-top:22px;text-align:center}
-/* ============ 04 挑战足迹 ============ */
+/* ============ 04 挑战足迹（时间轴上下交错标注） ============ */
 .timeline-wrap{overflow-x:auto;padding:4px 0 10px}
-.timeline{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));position:relative;min-width:820px}
-.timeline::before{content:"";position:absolute;left:0;right:0;top:41px;height:1px;background:var(--line2)}
-.milestone{position:relative;padding-right:18px;min-width:0}
-.milestone .when{height:30px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
-.milestone .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--line2);background:var(--panel);position:relative;z-index:1;margin:6px 0 12px}
+.timeline{display:grid;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.milestone{position:relative;height:250px;padding:0 10px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.milestone .dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;border:2px solid var(--line2);background:var(--panel);z-index:1;margin:0}
 .milestone.done .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .milestone.next .dot{border-color:var(--accent);background:var(--panel);box-shadow:0 0 0 4px var(--accent-soft)}
 .milestone.future .dot{border-style:dashed}
-.milestone .what b{display:block;font-family:var(--mono);font-size:15px;color:var(--fg);letter-spacing:.02em}
+.milestone .when{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+.milestone .what{width:100%}
+.milestone .what b{display:block;font-family:var(--mono);font-size:13.5px;color:var(--fg);letter-spacing:.02em;line-height:1.4}
 .milestone.next .what b{color:var(--accent)}
-.milestone .what span{display:block;max-width:210px;margin-top:4px;font-size:12px;line-height:1.65;color:var(--sub)}
+.milestone .what span{display:block;margin-top:4px;font-size:11px;line-height:1.6;color:var(--sub)}
+/* 奇数节点内容在轴上方（desc 贴近中线），偶数在轴下方（when 贴近中线） */
+.milestone:nth-child(odd){justify-content:flex-end;padding-bottom:18px}
+.milestone:nth-child(even){justify-content:flex-start;padding-top:18px}
 .timeline-note{margin-top:4px}
 /* ============ 05 本次挑战的价值 ============ */
 .value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -394,6 +398,11 @@ footer details p{color:var(--dim);font-size:12.5px;margin-top:10px}
         <span class="k"><span class="dot" aria-hidden="true"></span>MQTT 在线设备</span>
         <span class="v"><b id="online5m">–</b><small>台</small></span>
         <span class="f">设备长连云端 MQTT</span>
+      </div>
+      <div class="mqtt-strip">
+        <span class="k"><span class="dot" aria-hidden="true"></span>累积安装设备</span>
+        <span class="v"><b id="cum">–</b><small>台</small></span>
+        <span class="f">接入过的一点守护设备总量</span>
       </div>
     </div>
 
@@ -622,10 +631,10 @@ function drawNum(v, goal){
 function renderMilestones(list){
   var el = document.getElementById('milestoneList');
   list = list || [];
-  el.style.gridTemplateColumns = 'repeat(' + Math.max(list.length, 1) + ',minmax(128px,1fr))';
-  el.style.minWidth = Math.max(list.length * 132, 820) + 'px';
+  el.style.gridTemplateColumns = 'repeat(' + Math.max(list.length, 1) + ',minmax(110px,1fr))';
+  el.style.minWidth = Math.max(list.length * 114, 820) + 'px';
   el.innerHTML = (list||[]).map(function(m){
-    return '<div class="milestone '+m.state+'" role="listitem"><div class="when">'+m.when+'</div><div class="dot"></div><div class="what"><b>'+m.title+'</b><span>'+m.desc+'</span></div></div>';
+    return '<div class="milestone '+m.state+'" role="listitem"><div class="when">'+m.when+'</div><div class="dot"></div><div class="what"><b>'+m.title+'</b>'+(m.desc?'<span>'+m.desc+'</span>':'')+'</div></div>';
   }).join('');
 }
 // ---------- 快照整体渲染 ----------
@@ -639,6 +648,7 @@ function applySnapshot(s){
   document.getElementById('nextCallout').style.left = nextPct.toFixed(1) + '%';
   document.getElementById('nextTick').style.left = nextPct.toFixed(1) + '%';
   document.getElementById('online5m').textContent = m.online5m != null ? m.online5m : '–';
+  document.getElementById('cum').textContent = m.cum != null ? m.cum : '–';
   var sv = s.server || {};
   if (sv.cpu && sv.cpu.pct != null) {
     document.getElementById('cpuVal').textContent = sv.cpu.pct;
