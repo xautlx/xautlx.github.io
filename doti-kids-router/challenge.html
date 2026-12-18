@@ -217,15 +217,11 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2p
 .card .model.can-expand{cursor:pointer;text-decoration:underline dotted var(--line2);text-underline-offset:3px}
 .card .model.expanded{white-space:normal;overflow:visible;text-overflow:clip}
 .card .sys{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .nets{margin:12px 0 8px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.card .nets .n{color:var(--fg)}
-.card .nets .empty{color:var(--dim)}
-.card .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--sub)}
-.card .net{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--panel2);padding:4px 6px;border-radius:6px;white-space:nowrap;min-width:0}
-.card .net.on{border-color:transparent;background:var(--ok-bg)}
-.card .net.lim{border-color:transparent;background:var(--warn-bg)}
-.card .net.off{border-color:transparent;background:var(--off-bg)}
-.card .net.unk{border:1px dashed var(--line2);background:transparent}
+.card .nets{margin:12px 0 8px;font-size:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card .nets .n{color:var(--dim)}
+.card .lnet{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub)}
+.card .lnet.on{color:var(--ok)}
+.card .lnet.lim{color:var(--warn)}
 .card .fresh{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .card .fresh .live{color:var(--ok)}
 .card .mqtt{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--panel2);color:var(--dim);font-size:10.5px;line-height:1.6;white-space:nowrap}
@@ -540,10 +536,12 @@ function cardHTML(c, showDup){
   var hwline = [c.os, c.target || c.arch].filter(Boolean).join(' · ');
   var sys = hwline ? '<div class="sys" title="'+esc(hwline)+'">'+esc(hwline)+'</div>' : '';
   var nets = '';
-  if (c.noNets) nets = '<div class="nets"><span class="empty">尚未添加孩子网络</span></div>';
+  if (c.noNets) nets = '<div class="nets"><span class="n">尚未添加孩子网络</span></div>';
   else if (c.nets && c.nets.length) {
-    var st = c.nets.map(function(p){ return '<span class="net '+p[0]+'"><i class="pip '+p[0]+'"></i>'+esc(p[1])+'</span>'; }).join('');
-    nets = '<div class="nets"><span class="n">'+c.nets.length+' 个孩子网络</span></div><div class="st">'+st+'</div>';
+    var act = c.nets.filter(function(p){ return p[0] === 'on' || p[0] === 'lim'; });
+    nets = act.length
+      ? '<div class="nets"><span class="n">孩子网络</span>' + act.map(function(p){ return '<span class="lnet '+p[0]+'"><i class="pip '+p[0]+'"></i>'+p[1]+'</span>'; }).join('') + '</div>'
+      : '<div class="nets"><span class="n">孩子网络 · 未启用</span></div>';
   }
   var dup = showDup ? '<span class="dup" title="有相同短编号的其他设备">同编号</span>' : '';
   var region = c.region ? '<span class="region" title="城市由云端按公网 IP 粗定位，可能存在偏差，仅供参考">'+esc(c.region)+'</span>' : '<span class="region">地域未知</span>';
