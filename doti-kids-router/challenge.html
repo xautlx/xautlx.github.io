@@ -535,17 +535,15 @@ function cardHTML(c, showDup){
   var hwline = [c.os, c.target || c.arch].filter(Boolean).join(' · ');
   var sys = hwline ? '<div class="sys" title="'+esc(hwline)+'">'+esc(hwline)+'</div>' : '';
   var nets = '';
-  if (c.noNets) nets = '<div class="nets"><span class="n">孩子网络 · 未绑定</span></div>';
-  else if (c.nets && c.nets.length) {
+  if (c.nets && c.nets.length) {
     var act = c.nets.filter(function(p){ return p[0] === 'on' || p[0] === 'lim'; });
-    nets = act.length
-      ? '<div class="nets"><span class="n">孩子网络</span>' + act.map(function(p){ return '<span class="lnet '+p[0]+'"><i class="pip '+p[0]+'"></i>'+p[1]+'</span>'; }).join('') + '</div>'
-      : '<div class="nets"><span class="n">孩子网络 · 未启用</span></div>';
+    if (act.length) nets = '<div class="nets"><span class="n">孩子网络</span>' + act.map(function(p){ return '<span class="lnet '+p[0]+'"><i class="pip '+p[0]+'"></i>'+p[1]+'</span>'; }).join('') + '</div>';
   }
   var dup = showDup ? '<span class="dup" title="有相同短编号的其他设备">同编号</span>' : '';
   var region = c.region ? '<span class="region" title="城市由云端按公网 IP 粗定位，可能存在偏差，仅供参考">'+esc(c.region)+'</span>' : '<span class="region">地域未知</span>';
   var headRight = (dup || region) ? '<span class="head-r">'+dup+region+'</span>' : '';
   var fresh = c.fresh === '近期有上报' ? '近期有上报' : '等待更新';
+  if (!nets) fresh += ' · 未绑定';
   return '<div class="card" data-code="'+esc(c.code)+'"><div class="head"><div class="code">'+esc(c.code)+'</div>'+headRight+'</div><div class="model">'+esc(c.model)+'</div>'+sys+nets+
     '<div class="fresh"><span>'+fresh+'</span><span class="mqtt'+(c.online?' on':'')+'">'+(c.online?'MQTT 已连接':'MQTT 未连接')+'</span></div></div>';
 }
