@@ -536,7 +536,7 @@ function cardHTML(c, showDup){
   var hwline = [c.os, c.target || c.arch].filter(Boolean).join(' · ');
   var sys = hwline ? '<div class="sys" title="'+esc(hwline)+'">'+esc(hwline)+'</div>' : '';
   var nets = '';
-  if (c.noNets) nets = '<div class="nets"><span class="n">尚未添加孩子网络</span></div>';
+  if (c.noNets) nets = '<div class="nets"><span class="n">孩子网络 · 未绑定</span></div>';
   else if (c.nets && c.nets.length) {
     var act = c.nets.filter(function(p){ return p[0] === 'on' || p[0] === 'lim'; });
     nets = act.length
