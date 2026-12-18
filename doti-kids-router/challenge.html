@@ -520,7 +520,7 @@ footer details p{color:var(--dim);font-size:12.5px;margin-top:10px}
   </div>
   <details>
     <summary>数据说明</summary>
-    <p>主指标为「累积安装设备」：接入过的一点守护设备总量（按真实设备身份去重，不含测试机），对应挑战的原始问题——一台小服务器能承载多少台。另展示两个运行快照：「近 7 天活跃设备」为近 7 天内有过有效上报的设备，「MQTT 在线设备」为当前连着云端 MQTT 的连接数。设备卡片仅展示公开字段白名单（短编号、型号、操作系统与版本、CPU 平台、城市地域、活跃程度、MQTT 连接状态），不显示设备名、孩子网络名、IP 或更精确位置与精确时间；城市地域由云端按设备上报的公网 IP 粗定位，可能存在偏差，仅供参考。查询与排序都在本页完成，不向服务器发起额外请求；自动刷新默认开启，可在「设置」里关闭。快照每 5 分钟生成一次，生成时间见页面顶部说明。数据有误需要更正请联系用户群。</p>
+    <p>主指标为「累积安装设备」：接入过的一点守护设备总量（按真实设备身份去重，不含测试机），对应挑战的原始问题——一台小服务器能承载多少台。另展示两个运行快照：「近 7 天活跃设备」为近 7 天内有过有效上报的设备，「MQTT 在线设备」为当前连着云端 MQTT 的连接数。设备卡片仅展示公开字段白名单（短编号、型号、操作系统与版本、CPU 平台、城市地域、孩子网络数量与粗状态、活跃程度、MQTT 连接状态），不显示设备名、孩子网络名、IP 或更精确位置与精确时间；城市地域由云端按设备上报的公网 IP 粗定位，可能存在偏差，仅供参考。查询与排序都在本页完成，不向服务器发起额外请求；自动刷新默认开启，可在「设置」里关闭。快照每 5 分钟生成一次，生成时间见页面顶部说明。数据有误需要更正请联系用户群。</p>
   </details>
 </footer>
 
@@ -602,7 +602,7 @@ function query(){
   if (v) {
     var terms = v.split(/\s+/).filter(Boolean);
     hit = POOL.filter(function(c){
-      var hay = norm([c.code, c.model, c.os, c.target || c.arch, c.chip, c.region].join(' '));
+      var hay = norm([c.code, c.model, c.os, c.target || c.arch, c.chip, c.region, (c.nets || []).map(function(p){ return p[1]; }).join(' ')].join(' '));
       return terms.every(function(t){ return hay.indexOf(t) !== -1; });
     });
   }
