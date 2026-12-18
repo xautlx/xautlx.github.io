@@ -531,7 +531,8 @@ footer details p{color:var(--dim);font-size:12.5px;margin-top:10px}
 // 页面壳固化在主站（doti.top/challenge.html），数据快照跨域读 data.doti.top（180 每 5 分钟生成并发布）。
 // 快照加载前用默认空值占位；加载失败时快照状态转「更新延迟」并保留最后成功数据（绝不为零）。页面不内嵌真实设备数据。
 var POOL = [];                 // 当前设备池（快照加载后填充）
-var VISIBLE = 12;              // 首屏卡片数
+var rowsShown = 3;             // 首屏显示的卡片行数（张数按当前列数动态算，保证最后一行对齐不留空）
+var lastList = [];             // 当前过滤排序后的完整列表（窗口缩放重排用）
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- 卡片渲染（与设计稿一致） ----------
@@ -565,18 +566,21 @@ function enhanceModels(){
   });
 }
 function render(list, showDup){
+  lastList = list || [];
   if (!list.length) {
     root.innerHTML = '<div class="empty-note">挑战刚开始——第一台设备上报后，这里会出现它的卡片。</div>';
     moreBtn.hidden = true; return;
   }
-  root.innerHTML = list.slice(0, VISIBLE).map(function(c){ return cardHTML(c, showDup); }).join('');
-  var shown = Math.min(VISIBLE, list.length);
-  var remaining = Math.max(list.length - VISIBLE, 0);
+  var gap = 14, cols = Math.max(1, Math.floor((root.clientWidth + gap) / (290 + gap)));  // 与 CSS minmax(290px,1fr) auto-fill 同式
+  var shown = Math.min(rowsShown * cols, list.length);
+  root.innerHTML = list.slice(0, shown).map(function(c){ return cardHTML(c, showDup); }).join('');
+  var remaining = list.length - shown;
   moreBtn.hidden = remaining === 0;
   if (remaining > 0) moreBtn.innerHTML = '加载更多（'+shown+' / '+list.length+'） <span class="arr">＋</span>';
   enhanceModels();
 }
-moreBtn.addEventListener('click', function(){ VISIBLE += 6; render(POOL, false); });
+moreBtn.addEventListener('click', function(){ rowsShown++; render(lastList, false); });
+var rsT; window.addEventListener('resize', function(){ clearTimeout(rsT); rsT = setTimeout(function(){ render(lastList, false); }, 150); });
 root.addEventListener('click', function(e){
   var m = e.target.closest('.model.can-expand'); if (!m) return;
   var open = m.classList.toggle('expanded');
@@ -608,7 +612,7 @@ function query(){
     if (sf === 'target') return String(a.target||a.arch||'').localeCompare(String(b.target||b.arch||''), 'zh');
     return String(a[sf]||'').localeCompare(String(b[sf]||''), 'zh');
   });
-  VISIBLE = v ? (hit.length || 12) : 12;
+  rowsShown = 3;
   if (v) f.innerHTML = hit.length ? '找到 <b>'+hit.length+'</b> 台设备' : '<span class="amber">未找到匹配设备</span>';
   else f.textContent = '';
   render(hit, false);
