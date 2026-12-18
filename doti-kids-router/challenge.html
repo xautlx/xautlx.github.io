@@ -217,7 +217,7 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2p
 .card .model.can-expand{cursor:pointer;text-decoration:underline dotted var(--line2);text-underline-offset:3px}
 .card .model.expanded{white-space:normal;overflow:visible;text-overflow:clip}
 .card .sys{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .nets{margin:12px 0 8px;font-size:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card .nets{margin:12px 0 8px;min-height:19px;font-size:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .card .nets .n{color:var(--dim)}
 .card .lnet{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub)}
 .card .lnet.on{color:var(--ok)}
@@ -542,8 +542,8 @@ function cardHTML(c, showDup){
   var dup = showDup ? '<span class="dup" title="有相同短编号的其他设备">同编号</span>' : '';
   var region = c.region ? '<span class="region" title="城市由云端按公网 IP 粗定位，可能存在偏差，仅供参考">'+esc(c.region)+'</span>' : '<span class="region">地域未知</span>';
   var headRight = (dup || region) ? '<span class="head-r">'+dup+region+'</span>' : '';
+  if (!nets) nets = '<div class="nets"></div>';   // 无孩子网络：空行占位保持卡片高度一致
   var fresh = c.fresh === '近期有上报' ? '近期有上报' : '等待更新';
-  if (!nets) fresh += ' · 未绑定';
   return '<div class="card" data-code="'+esc(c.code)+'"><div class="head"><div class="code">'+esc(c.code)+'</div>'+headRight+'</div><div class="model">'+esc(c.model)+'</div>'+sys+nets+
     '<div class="fresh"><span>'+fresh+'</span><span class="mqtt'+(c.online?' on':'')+'">'+(c.online?'MQTT 已连接':'MQTT 未连接')+'</span></div></div>';
 }
