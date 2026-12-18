@@ -574,7 +574,7 @@ function render(list, showDup){
   if (remaining > 0) moreBtn.innerHTML = '加载更多（'+shown+' / '+list.length+'） <span class="arr">＋</span>';
   enhanceModels();
 }
-moreBtn.addEventListener('click', function(){ rowsShown++; render(lastList, false); });
+moreBtn.addEventListener('click', function(){ rowsShown += 2; render(lastList, false); });
 var rsT; window.addEventListener('resize', function(){ clearTimeout(rsT); rsT = setTimeout(function(){ render(lastList, false); }, 150); });
 root.addEventListener('click', function(e){
   var m = e.target.closest('.model.can-expand'); if (!m) return;
