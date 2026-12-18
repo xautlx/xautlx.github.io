@@ -621,6 +621,9 @@ function drawNum(v, goal){
 // ---------- 里程碑 ----------
 function renderMilestones(list){
   var el = document.getElementById('milestoneList');
+  list = list || [];
+  el.style.gridTemplateColumns = 'repeat(' + Math.max(list.length, 1) + ',minmax(128px,1fr))';
+  el.style.minWidth = Math.max(list.length * 132, 820) + 'px';
   el.innerHTML = (list||[]).map(function(m){
     return '<div class="milestone '+m.state+'" role="listitem"><div class="when">'+m.when+'</div><div class="dot"></div><div class="what"><b>'+m.title+'</b><span>'+m.desc+'</span></div></div>';
   }).join('');
