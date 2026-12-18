@@ -3,7 +3,7 @@
 .doti-challenge-link{display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:24px}
 .doti-challenge-link img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
 .doti-challenge-float.is-dragging{cursor:grabbing}
-.doti-challenge-toggle{position:absolute;right:0;top:0;min-width:44px;height:44px;padding:0 8px;border:1px solid #c5b4e7;border-radius:22px;background:#fff;color:#402675;font:600 12px/1 sans-serif;cursor:pointer;box-shadow:0 2px 10px #25104420}
+.doti-challenge-toggle{position:absolute;right:0;top:-10px;min-width:44px;height:44px;padding:0 8px;border:1px solid #c5b4e7;border-radius:22px;background:#fff;color:#402675;font:600 12px/1 sans-serif;cursor:pointer;box-shadow:0 2px 10px #25104420}
 .doti-challenge-float.is-folded{width:44px;height:72px}
 .doti-challenge-float.is-folded .doti-challenge-toggle{position:static;width:44px;height:72px;padding:12px;font-size:16px;line-height:1.5;border-radius:14px 0 0 14px;touch-action:none;cursor:grab;user-select:none}
 .doti-challenge-float.is-folded[data-side=left] .doti-challenge-toggle{border-radius:0 14px 14px 0}
