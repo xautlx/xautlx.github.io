@@ -223,7 +223,6 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:2p
 .card .lnet.on{color:var(--ok)}
 .card .lnet.lim{color:var(--warn)}
 .card .fresh{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.card .fresh .live{color:var(--ok)}
 .card .mqtt{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--panel2);color:var(--dim);font-size:10.5px;line-height:1.6;white-space:nowrap}
 .card .mqtt::before{content:"";width:5px;height:5px;border-radius:50%;border:1.5px solid currentColor;flex:none}
 .card .mqtt.on{color:var(--sub);border-color:var(--line2)}
@@ -548,7 +547,7 @@ function cardHTML(c, showDup){
   var headRight = (dup || region) ? '<span class="head-r">'+dup+region+'</span>' : '';
   var fresh = c.fresh === '近期有上报' ? '近期有上报' : '等待更新';
   return '<div class="card" data-code="'+esc(c.code)+'"><div class="head"><div class="code">'+esc(c.code)+'</div>'+headRight+'</div><div class="model">'+esc(c.model)+'</div>'+sys+nets+
-    '<div class="fresh"><span class="'+(fresh==='近期有上报'?'live':'')+'">'+fresh+'</span><span class="mqtt'+(c.online?' on':'')+'">'+(c.online?'MQTT 已连接':'MQTT 未连接')+'</span></div></div>';
+    '<div class="fresh"><span>'+fresh+'</span><span class="mqtt'+(c.online?' on':'')+'">'+(c.online?'MQTT 已连接':'MQTT 未连接')+'</span></div></div>';
 }
 var root = document.getElementById('cards');
 var moreBtn = document.getElementById('more');
