@@ -652,7 +652,6 @@ function applySnapshot(s){
   document.getElementById('nextTick').style.left = nextPct.toFixed(1) + '%';
   document.getElementById('act7').textContent = m.active7d != null ? m.active7d : '–';
   document.getElementById('online5m').textContent = m.online5m != null ? m.online5m : '–';
-  document.getElementById('cum').textContent = m.cum != null ? m.cum : '–';
   var sv = s.server || {};
   if (sv.cpu && sv.cpu.pct != null) {
     document.getElementById('cpuVal').textContent = sv.cpu.pct;
