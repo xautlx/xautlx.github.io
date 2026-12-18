@@ -657,7 +657,8 @@ var _hmt = _hmt || [];
 if(t==='light'||t==='dark')r.setAttribute('data-theme',t);
 if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))r.classList.add('dk')})();
 </script>
-<link rel="stylesheet" href="assets/demo-ui.css?v=92664cf2"><!-- 首屏手机演示的小程序样式要在页面画出来之前就位，否则图标先按原图大小闪一下 -->
+<link rel="stylesheet" href="assets/demo-ui.css?v=5c5d0c55"><!-- 首屏手机演示的小程序样式要在页面画出来之前就位，否则图标先按原图大小闪一下 -->
+<link rel="stylesheet" href="assets/challenge-float.css?v=20261218-dock">
 </head>
 <body>
 
@@ -989,7 +990,8 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
   document.getElementById('lang').onclick = function () { setLang(lang === 'zh' ? 'en' : 'zh'); put('doti.lang', lang); };
   // 外观：跟随系统 / 手动明亮 / 手动暗黑；暗黑时示意图换 -dark 版本
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  var theme = get('doti.theme') || 'auto';
+  var savedTheme = get('doti.theme');
+  var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'auto';
   var MOON = 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', SUN = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z';
   function dark() { return theme === 'dark' || (theme === 'auto' && mq.matches); }
   function apply() {
@@ -1005,6 +1007,13 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
   apply();
   mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
   document.getElementById('theme').onclick = function () { theme = dark() ? 'light' : 'dark'; put('doti.theme', theme); apply(); };
+  function readTheme() {
+    var saved = get('doti.theme');
+    theme = saved === 'light' || saved === 'dark' ? saved : 'auto';
+    apply();
+  }
+  window.addEventListener('storage', function (e) { if (e.key === 'doti.theme' || e.key === null) readTheme(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) readTheme(); });
 })();
 </script>
 <script>
@@ -1023,7 +1032,7 @@ if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)
   window.addEventListener('resize', spy); spy()
 })();
 </script>
-<script src="assets/demo-core.js?v=cc212afc"></script>
+<script src="assets/demo-core.js?v=4af0133f"></script>
 <script src="assets/demo-phone.js?v=30e917fe"></script>
 <script>
 // 界面一览点开放大；点任意处或 Esc 关掉
@@ -1101,5 +1110,6 @@ b.addEventListener('click',function(){b.classList.remove('on')});document.addEve
   window.addEventListener('resize',upd);upd();
 })();
 </script>
+<script src="assets/challenge-float.js?v=20261218-dock" defer></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+.doti-challenge-float{position:fixed;z-index:90;right:max(16px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:min(280px,calc(100vw - 24px),calc((100dvh - 48px)*1.5));isolation:isolate}
+.doti-challenge-float[hidden],.doti-challenge-link[hidden]{display:none!important}
+.doti-challenge-link{display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:24px}
+.doti-challenge-link img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.doti-challenge-float.is-dragging{cursor:grabbing}
+.doti-challenge-toggle{position:absolute;right:0;top:0;min-width:44px;height:44px;padding:0 8px;border:1px solid #c5b4e7;border-radius:22px;background:#fff;color:#402675;font:600 12px/1 sans-serif;cursor:pointer;box-shadow:0 2px 10px #25104420}
+.doti-challenge-float.is-folded{width:44px;height:72px}
+.doti-challenge-float.is-folded .doti-challenge-toggle{position:static;width:44px;height:72px;padding:12px;font-size:16px;line-height:1.5;border-radius:14px 0 0 14px;touch-action:none;cursor:grab;user-select:none}
+.doti-challenge-float.is-folded[data-side=left] .doti-challenge-toggle{border-radius:0 14px 14px 0}
+.doti-challenge-link:focus-visible,.doti-challenge-toggle:focus-visible{outline:3px solid #7852ed;outline-offset:3px}
+@media(max-width:600px){.doti-challenge-float:not(.is-folded){width:min(220px,calc(100vw - 24px),calc((100dvh - 48px)*1.5));right:12px;bottom:max(16px,env(safe-area-inset-bottom))}}
+/* Animate only the contents, keeping docking geometry and drag bounds stable. */
+.doti-challenge-float:not(.is-folded) .doti-challenge-link{animation:doti-invite-open .16s ease-out}
+.doti-challenge-float.is-folded .doti-challenge-toggle{animation:doti-invite-dock .16s ease-out}
+.doti-challenge-float.is-dragging .doti-challenge-link,.doti-challenge-float.is-dragging .doti-challenge-toggle{animation:none}
+@keyframes doti-invite-open{from{opacity:.35;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes doti-invite-dock{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.doti-challenge-float .doti-challenge-link,.doti-challenge-float .doti-challenge-toggle{animation:none!important}}

@@ -24,7 +24,8 @@
     defs["feature"] = function(module, exports, require) {
         const MIN = {
             snapshot: "2.0.0",
-            catKeys: "2.1.0"
+            catKeys: "2.1.0",
+            ports: "2.4.0"
         };
         function cmp(a, b) {
             const x = String(a || "").split(".").map(n => parseInt(n, 10) || 0), y = String(b || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -553,10 +554,10 @@
                 kind: "warn"
             };
             if (!nets.length) return {
-                text: "孩子 WiFi 一个都没开，孩子连不上网",
+                text: "孩子网络一个都没开，孩子连不上网",
                 go: "去打开",
                 to: "settings",
-                title: "孩子 WiFi 都关着",
+                title: "孩子网络都关着",
                 desc: "孩子现在连不上网。\n打开后按规则自动管理。",
                 kind: "warn"
             };
@@ -719,7 +720,9 @@
             tv: "电视",
             other: "设备"
         };
+        const temporary = mac => /^ip:k[1-3]:/.test(mac || "");
         function devName(mac, info) {
+            if (temporary(mac)) return "未识别设备 · " + mac.split(":").slice(2).join(":");
             const i = info || {};
             return i.name || i.host || (TYPE[i.type] || TYPE.other) + " · " + mac.replace(/:/g, "").slice(-4).toUpperCase();
         }
@@ -838,6 +841,7 @@
             tierLines: tierLines,
             minText: minText,
             sizeText: sizeText,
+            temporary: temporary,
             devName: devName,
             devicesOf: devicesOf,
             speedText: speedText,
@@ -933,6 +937,27 @@
                     by: 1,
                     at: now0() - 5 * 86400
                 } ],
+                ports: [ {
+                    n: 1,
+                    name: "lan1",
+                    net: "k2",
+                    link: true
+                }, {
+                    n: 2,
+                    name: "lan2",
+                    net: "k1",
+                    link: true
+                }, {
+                    n: 3,
+                    name: "lan3",
+                    net: "",
+                    link: true
+                }, {
+                    n: 4,
+                    name: "lan4",
+                    net: "",
+                    link: false
+                } ],
                 pw: {
                     ...PW
                 },
@@ -1004,6 +1029,7 @@
             const base = {
                 key: k,
                 name: n.name,
+                enabled: S.on[k],
                 wifiOn: S.on[k],
                 surfMin: n.surfMin,
                 limitMin: n.limitMin,
@@ -1451,7 +1477,7 @@
             };
             return o;
         };
-        const VERSION = "2.1.0";
+        const VERSION = "2.4.0";
         const CMD = {
             today: a => [ "today", a ],
             settings: (a, base) => [ "settings", {
@@ -1519,7 +1545,10 @@
                     wan: true,
                     registered: true,
                     parentWifiPassword: true,
-                    clockSynced: true
+                    clockSynced: true,
+                    ports: S.ports.map(x => ({
+                        ...x
+                    }))
                 },
                 networks: speed().map(x => {
                     const p = x.points[x.points.length - 1];
@@ -1589,11 +1618,6 @@
             }
             if (p === "wifi") {
                 if (q.op === "toggle") {
-                    if (!q.on && !S.settings.networks.some(n => n.key !== q.key && S.on[n.key])) return {
-                        ok: false,
-                        error: "KEEP_ONE",
-                        msg: "至少要留一个孩子 WiFi 开着"
-                    };
                     S.on[q.key] = q.on;
                     return ok({
                         key: q.key,
@@ -1624,6 +1648,40 @@
                 step: 10,
                 networks: speed()
             });
+            if (p === "ports" && method === "GET") return ok({
+                ports: S.ports.map(x => ({
+                    ...x
+                }))
+            });
+            if (p === "portbind") {
+                if (q.confirm !== true || typeof q.port !== "string") return {
+                    ok: false,
+                    error: "BAD_REQUEST",
+                    msg: "参数不对"
+                };
+                const x = S.ports.find(v => v.name === q.port), to = q.net ? String(q.net) : "";
+                if (!x) return {
+                    ok: false,
+                    error: "BAD_PORT",
+                    msg: "这个网口现在不能绑定，请刷新后再试"
+                };
+                if (to && !S.settings.networks.some(n => n.key === to)) return {
+                    ok: false,
+                    error: "BAD_REQUEST",
+                    msg: "参数不对"
+                };
+                if (!x.net && S.ports.filter(v => !v.net).length <= 1) return {
+                    ok: false,
+                    error: "LAST_LAN",
+                    msg: "家里原来的网络要留一个网口，这个不能再分出去"
+                };
+                x.net = to;
+                return ok({
+                    ports: S.ports.map(v => ({
+                        ...v
+                    }))
+                });
+            }
             if (p === "device" && S.devs[q.mac]) {
                 S.devs[q.mac].name = String(q.name || "").trim().slice(0, 10);
                 return ok({

@@ -72,6 +72,9 @@
 </script>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+(function(){try{var t=localStorage.getItem('doti.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
 :root{
   --bg:#f6f4ff;--bg2:#efebff;--card:#fff;--line:#e4def8;
@@ -294,6 +297,7 @@ var _hmt = _hmt || [];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
+<link rel="stylesheet" href="assets/challenge-float.css?v=20261218-dock">
 </head>
 <body>
 
@@ -514,7 +518,8 @@ var _hmt = _hmt || [];
   setLang(lang);
   document.getElementById('lang').onclick = function () { setLang(lang === 'zh' ? 'en' : 'zh'); put('doti.lang', lang); };
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  var theme = get('doti.theme') || 'auto';
+  var savedTheme = get('doti.theme');
+  var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'auto';
   var MOON = 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', SUN = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z';
   function dark() { return theme === 'dark' || (theme === 'auto' && mq.matches); }
   function apply() {
@@ -524,6 +529,13 @@ var _hmt = _hmt || [];
   apply();
   mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
   document.getElementById('theme').onclick = function () { theme = dark() ? 'light' : 'dark'; put('doti.theme', theme); apply(); };
+  function readTheme() {
+    var saved = get('doti.theme');
+    theme = saved === 'light' || saved === 'dark' ? saved : 'auto';
+    apply();
+  }
+  window.addEventListener('storage', function (e) { if (e.key === 'doti.theme' || e.key === null) readTheme(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) readTheme(); });
 
   // 复制：优先 Clipboard API，微信内置浏览器等不支持时退回 execCommand
   function copyText(t) {
@@ -604,13 +616,13 @@ var _hmt = _hmt || [];
   var q=qrcode(0,'H');q.addData('https://doti.top/b/?src=quickstart');q.make();
   b.innerHTML=q.createSvgTag({cellSize:4,margin:1})+'<img src="assets/logo.svg" alt="">';
 })();
-// 用户群码（DSN 350）：和首页 #group 同一做法——只从站内 group.json 取群链接、本地画码；群满了或过了 expires 改成提示联系客服
+// 用户群码（DSN 350）：群链接统一从 data.doti.top/group.json 取（每周更新的数据资源），本地画码；群满了或过了 expires 改成提示联系客服
 (function(){
   var boxes=[].slice.call(document.querySelectorAll('.gcard .qbox'));if(!boxes.length)return;   // 页面上方和「遇到问题？」里各一张，同一个码
   if(/MicroMessenger/i.test(navigator.userAgent))document.documentElement.classList.add('inwx');   // 在微信里打开：提示长按识别
   function off(t){boxes.forEach(function(b){b.className='qbox off';b.textContent=t})}
   var d=new Date(),day=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
-  fetch('group.json?d='+day,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(g){
+  fetch('https://data.doti.top/group.json?d='+day,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(g){
     if(!g||typeof g.url!=='string'||!/^https:\/\/weixin\.qq\.com\/g\//.test(g.url))return off('暂时看不到二维码，请在小程序里联系客服');
     if(g.full)return off('群已经满了，请在小程序里联系客服拉你进群');
     if(g.expires&&day>g.expires)return off('二维码正在更新，请稍后再来，或在小程序里联系客服');
@@ -619,5 +631,6 @@ var _hmt = _hmt || [];
   }).catch(function(){off('暂时看不到二维码，请在小程序里联系客服')});
 })();
 </script>
+<script src="assets/challenge-float.js?v=20261218-dock" defer></script>
 </body>
 </html>

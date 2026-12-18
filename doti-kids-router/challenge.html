@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>一起挑战一件有意义，并且有意思的事情 · 一点守护</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>
+(function(){try{var t=localStorage.getItem('doti.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
 /* ============ 共同挑战专题页 · 品牌色系（沿用官网首页与产品 Logo） ============ */
 :root{
@@ -91,7 +94,7 @@ section,footer{padding:56px 0 8px}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 28px;flex-wrap:wrap;margin-bottom:22px}
 .hero-top .kicker{margin-bottom:0}
 .hero-top .hero-brand{display:flex;align-items:center}
-.hero-top .hero-brand img.lk{width:auto;height:30px;display:block}
+.hero-top .hero-brand img.lk{width:auto;height:44px;display:block}
 .hero-top .hero-brand img.lk.d{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-top .hero-brand img.lk.l{display:none}:root:not([data-theme="light"]) .hero-top .hero-brand img.lk.d{display:block}}
 :root[data-theme="dark"] .hero-top .hero-brand img.lk.l{display:none}:root[data-theme="dark"] .hero-top .hero-brand img.lk.d{display:block}
@@ -360,10 +363,10 @@ footer .foot-links a:hover{color:var(--accent)}
   <div class="inner">
     <div class="hero-copy">
       <div class="hero-top">
-        <div class="hero-brand">
+        <a class="hero-brand" href="./" aria-label="一点守护首页">
           <img class="lk l" src="assets/logo-lockup.svg" alt="一点守护 www.doti.top">
           <img class="lk d" src="assets/logo-lockup-dark.svg" alt="一点守护 www.doti.top">
-        </div>
+        </a>
         <div class="hero-meta">
           <div class="snap-status" id="snapStatus"><i class="dot" aria-hidden="true"></i>页面快照 · <b id="snapTime" style="font-weight:600">–</b><button class="snap-help" id="snapHelp" type="button" aria-label="查看快照说明" aria-expanded="false" aria-controls="snapTip">?</button><span class="snap-tip" id="snapTip" role="tooltip">页面每 5 分钟生成一次公开快照；设备卡片取最近一次有效上报，资源指标取近 5 分钟采样。页面隐藏时暂停刷新，数字会随真实上报变化。</span></div>
           <div class="tools-panel" id="toolsPanel">
@@ -428,7 +431,7 @@ footer .foot-links a:hover{color:var(--accent)}
         <span class="cmp-k">服务器负载 · 这台小机器</span>
         <span class="cmp-tag">服务器资源</span>
       </div>
-      <div class="server-spec"><span class="name">阿里云 ECS</span><b>2 vCPU</b><b>2 GiB</b><b>40 GiB SSD</b><button class="spec-help" id="specHelp" type="button" aria-label="查看云服务主机截图" aria-expanded="false" aria-controls="specPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button><span class="spec-preview" id="specPreview" role="tooltip"><img src="云服务主机截图.jpg" alt="阿里云 ECS 云服务主机配置截图" loading="lazy"></span></div>
+      <div class="server-spec"><span class="name">阿里云 ECS</span><b>2 vCPU</b><b>2 GiB</b><b>3 Mbps</b><b>40 GiB SSD</b><button class="spec-help" id="specHelp" type="button" aria-label="查看云服务主机截图" aria-expanded="false" aria-controls="specPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button><span class="spec-preview" id="specPreview" role="tooltip"><img src="云服务主机截图.jpg?v=20261218-redacted" alt="阿里云 ECS 云服务主机配置截图（IP 已脱敏）" loading="lazy"></span></div>
       <div class="meters">
         <div class="meter">
           <div class="k"><span>CPU 使用率</span><span class="win">5 分钟平均</span></div>
@@ -727,15 +730,21 @@ function syncTheme(){
   themeBtn.textContent = dark ? '☀ 浅色' : '☾ 深色';
   themeBtn.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
 }
-try {
-  var savedTheme = localStorage.getItem('doti-challenge-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') themeRoot.dataset.theme = savedTheme;
-} catch (error) {}
+function readTheme(){
+  var saved;
+  try { saved = localStorage.getItem('doti.theme'); } catch (error) {}
+  if (saved === 'light' || saved === 'dark') themeRoot.dataset.theme = saved;
+  else themeRoot.removeAttribute('data-theme');
+  syncTheme();
+}
+readTheme();
+window.addEventListener('storage', function(e){ if(e.key === 'doti.theme' || e.key === null) readTheme(); });
+window.addEventListener('pageshow', function(e){ if(e.persisted) readTheme(); });
 syncTheme();
 themeBtn.addEventListener('click', function(){
   var next = effectiveDark() ? 'light' : 'dark';
   themeRoot.dataset.theme = next;
-  try { localStorage.setItem('doti-challenge-theme', next); } catch (error) {}
+  try { localStorage.setItem('doti.theme', next); } catch (error) {}
   syncTheme();
 });
 if (matchMedia) {
