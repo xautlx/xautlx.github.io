@@ -375,7 +375,7 @@ footer details p{color:var(--dim);font-size:12.5px;margin-top:10px}
       </div>
       <div class="scale-main">
         <div class="cap">累积安装设备</div>
-        <div class="big"><span id="num">0</span><span class="unit">台</span><span class="goal">/ 2000 台观察目标<span class="goal-note">（基于压测数据估算）</span></span></div>
+        <div class="big"><span id="num">0</span><span class="unit">台</span><span class="goal">/ 1000 台观察目标<span class="goal-note">（基于压测数据估算）</span></span></div>
       </div>
       <div class="ruler-wrap">
         <div class="ruler" aria-hidden="true">
@@ -385,9 +385,9 @@ footer details p{color:var(--dim);font-size:12.5px;margin-top:10px}
           <div class="head" id="head"></div>
           <div class="tick" style="left:0%"></div><div class="lab first hide-sm" style="left:0%">0</div>
           <div class="tick next" id="nextTick" style="left:5%"></div>
-          <div class="tick" style="left:50%"></div><div class="lab" style="left:50%">1000</div>
+          <div class="tick" style="left:50%"></div><div class="lab" style="left:50%">500</div>
           <div class="tick" style="left:75%"></div>
-          <div class="tick" style="left:100%"></div><div class="lab last" style="left:100%">2000</div>
+          <div class="tick" style="left:100%"></div><div class="lab last" style="left:100%">1000</div>
         </div>
       </div>
       <div class="mqtt-row">
@@ -642,7 +642,7 @@ function renderMilestones(list){
 }
 // ---------- 快照整体渲染 ----------
 function applySnapshot(s){
-  var m = s.metrics || {}, goal = m.goal || 2000, next = m.next || 500;
+  var m = s.metrics || {}, goal = m.goal || 1000, next = m.next || 500;
   document.getElementById('snapTime').textContent = s.generatedAt || '–';
   document.getElementById('num').dataset.v = m.cum || 0;
   drawNum(m.cum || 0, goal);
