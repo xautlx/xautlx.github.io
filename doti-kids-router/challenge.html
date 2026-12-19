@@ -516,7 +516,10 @@ var _hmt = _hmt || [];
     <button class="btn ghost" id="clear">清空</button>
     <span class="found" id="found"></span>
   </div>
-  <p class="note" style="margin-bottom:14px">列表仅展示近 7 天活跃的设备；长期离线或已卸载的不在其中。显示均为真实数据，并进行必要的匿名化处理，不涉及隐私信息。</p>
+  <div class="note" style="display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px">
+    <span>列表仅展示近 7 天活跃的设备；长期离线或已卸载的不在其中。显示均为真实数据，并进行必要的匿名化处理，不涉及隐私信息。</span>
+    <span style="white-space:nowrap;margin-left:auto">页面快照 · <b class="js-snap-time" style="font-weight:600">–</b></span>
+  </div>
 
   <div class="cards" id="cards"></div>
   <div class="loadmore"><button class="btn" id="more">加载更多 <span class="arr">＋</span></button></div>
@@ -702,7 +705,7 @@ function renderMilestones(list){
 // ---------- 快照整体渲染 ----------
 function applySnapshot(s){
   var m = s.metrics || {}, goal = m.goal || 1000, next = m.next || 500;
-  document.getElementById('snapTime').textContent = s.generatedAt || '–';
+  document.querySelectorAll('.js-snap-time,#snapTime').forEach(el => el.textContent = s.generatedAt || '–');
   document.getElementById('num').dataset.v = m.active7d || 0;
   drawNum(m.active7d || 0, goal);
   var nextPct = Math.min(next / goal * 100, 100);
@@ -744,7 +747,7 @@ function loadSnapshot(){
     query();
     scheduleRefresh();
   }).catch(function(){
-    document.getElementById('snapTime').textContent = '更新延迟';
+    document.querySelectorAll('.js-snap-time,#snapTime').forEach(el => el.textContent = '更新延迟');
     document.getElementById('snapStatus').classList.add('delayed');
   });
 }
